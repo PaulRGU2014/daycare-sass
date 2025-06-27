@@ -73,7 +73,7 @@ export default function Footer({
                 <Icon icon_name="youtube" />
               </Link>
             </div>
-            <p tabIndex={0}>© {currentYear} KruPaul.com. All rights reserved.</p>
+            <p tabIndex={0}>© {currentYear} Bizybee All rights reserved.</p>
           </div>
         </div>
       </footer>

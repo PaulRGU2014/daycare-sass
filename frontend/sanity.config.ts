@@ -21,7 +21,7 @@ export default defineConfig({
   basePath: "/admin",
   projectId,
   dataset,
-  title: "KruPaul Admin Panel",
+  title: "Bizybee Admin Panel",
   // Add and edit the content schema in the './sanity/schemaTypes' folder
   icon: Logo_BW,
   schema,
@@ -61,59 +61,59 @@ export default defineConfig({
             //       ]),
             //   ),
             // Activate Header and Footer when we want them to be different per page
-            S.divider(),
-            S.listItem()
-              .title("Hero Components")
-              .child(
-                S.list()
-                  .title("Hero Components")
-                  .items([
-                    S.documentTypeListItem("hero"),
-                    //addHere
-                    S.documentTypeListItem("heroBannerImg"),
-                    S.documentTypeListItem("fullPageZoom"),
-                    S.documentTypeListItem("fullPageHero"),
-                  ])
-              ),
-            S.listItem()
-              .title("Carousel Components")
-              .child(
-                S.list()
-                  .title("Carousel Components")
-                  .items([
-                    //associateHere
-                    S.documentTypeListItem("gridLinksCarousel"),
-                    S.documentTypeListItem("ctasCarousel"),
-                    S.documentTypeListItem("contentBubbles"),
-                  ])
-              ),
-            S.listItem()
-              .title("Media Components")
-              .child(
-                S.list()
-                  .title("Media Components")
-                  .items([
-                    //assignHere
-                    S.documentTypeListItem("textAndImage"),
-                    S.documentTypeListItem("twoColumnSlider"),
-                    S.documentTypeListItem("textTwoImages"),
-                    S.documentTypeListItem("textImageButton"),
-                    S.documentTypeListItem("ctaTitleImg"),
-                    S.documentTypeListItem("galleryCollage"),
-                  ])
-              ),
-            S.listItem()
-              .title("Other Components")
-              .child(
-                S.list()
-                  .title("Other Components")
-                  .items([
-                    //appendHere
-                    S.documentTypeListItem("richTextComp"),
-                    S.documentTypeListItem("hardcodedBlocks"),
-                    S.documentTypeListItem("resume"),
-                  ])
-              ),
+            // S.divider(),
+            // S.listItem()
+            //   .title("Hero Components")
+            //   .child(
+            //     S.list()
+            //       .title("Hero Components")
+            //       .items([
+            //         S.documentTypeListItem("hero"),
+            //         //addHere
+            //         S.documentTypeListItem("heroBannerImg"),
+            //         S.documentTypeListItem("fullPageZoom"),
+            //         S.documentTypeListItem("fullPageHero"),
+            //       ])
+            //   ),
+            // S.listItem()
+            //   .title("Carousel Components")
+            //   .child(
+            //     S.list()
+            //       .title("Carousel Components")
+            //       .items([
+            //         //associateHere
+            //         S.documentTypeListItem("gridLinksCarousel"),
+            //         S.documentTypeListItem("ctasCarousel"),
+            //         S.documentTypeListItem("contentBubbles"),
+            //       ])
+            //   ),
+            // S.listItem()
+            //   .title("Media Components")
+            //   .child(
+            //     S.list()
+            //       .title("Media Components")
+            //       .items([
+            //         //assignHere
+            //         S.documentTypeListItem("textAndImage"),
+            //         S.documentTypeListItem("twoColumnSlider"),
+            //         S.documentTypeListItem("textTwoImages"),
+            //         S.documentTypeListItem("textImageButton"),
+            //         S.documentTypeListItem("ctaTitleImg"),
+            //         S.documentTypeListItem("galleryCollage"),
+            //       ])
+            //   ),
+            // S.listItem()
+            //   .title("Other Components")
+            //   .child(
+            //     S.list()
+            //       .title("Other Components")
+            //       .items([
+            //         //appendHere
+            //         S.documentTypeListItem("richTextComp"),
+            //         S.documentTypeListItem("hardcodedBlocks"),
+            //         S.documentTypeListItem("resume"),
+            //       ])
+            //   ),
           ]),
     }),
     // Vision is for querying with GROQ from inside the Studio

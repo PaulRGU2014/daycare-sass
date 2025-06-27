@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   return {
-    title: `${data[0].page_title} | KruPaul.com`,
+    title: `${data[0].page_title} | Bizybee`,
   };
 }
 

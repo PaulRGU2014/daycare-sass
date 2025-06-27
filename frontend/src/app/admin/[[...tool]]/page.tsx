@@ -16,7 +16,7 @@ export { viewport } from 'next-sanity/studio'
 
 export async function generateMetadata() {
   return {
-    title: 'Admin | KruPaul',
+    title: 'Admin | Bizybee',
   }
 }
 
