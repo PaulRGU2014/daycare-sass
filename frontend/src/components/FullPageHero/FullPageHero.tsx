@@ -16,7 +16,7 @@ export default function FullPageHero({ content }: FullPageHeroProps) {
         className={`${styles.component} ${styles[content.gradient]} ${styles[content.text_align]} ${content.is_full_height === false ? styles.halfHeight : ""}`}
       >
         <div className={styles.media} aria-label="Media Content">
-          {content.image.asset && (
+          {content.media_source === "file" && content.image?.asset && (
             <Image
               src={content.image.asset._ref}
               alt={content.title}
@@ -24,7 +24,10 @@ export default function FullPageHero({ content }: FullPageHeroProps) {
               priority={true}
             />
           )}
-          {content.vdoID && <ServerVideoPlayer videoId={content.vdoID} />}
+          {content.media_source === "vdoID" && content.vdoID && (
+            <ServerVideoPlayer videoId={content.vdoID} />
+          )}
+          {/* Optionally handle the "url" case for media_url if needed */}
         </div>
         <div className={styles.wrapper}>
           <div className={styles.content}>
