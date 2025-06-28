@@ -1,8 +1,13 @@
-// "use client"
-
 import styles from "./FullPageHero.module.scss";
 import InViewAnim from "./../../utils/InViewAnim/InViewAnim";
 import Image from "@/utils/ImageLoader/ImageLoader";
+import dynamic from "next/dynamic";
+
+// Dynamic import of the enhanced video player (client-side only)
+const VimeoPlayerClient = dynamic(() => import('./VimeoPlayerClient'), {
+  ssr: false,
+  loading: () => null
+});
 
 interface FullPageHeroProps {
   content: any; // Replace 'any' with the appropriate type
@@ -40,9 +45,10 @@ export default function FullPageHero({ content }: FullPageHeroProps) {
   );
 }
 
+// SSR-compatible video player component
 function ServerVideoPlayer({ videoId }: { videoId: string }) {
   const videoUrl = `https://player.vimeo.com/video/${videoId}`;
-  const thumbnailUrl = `https://vumbnail.com/${videoId}.jpg`; // Replace with the actual thumbnail URL
+  const thumbnailUrl = `https://vumbnail.com/${videoId}.jpg`;
 
   return (
     <div
@@ -52,16 +58,23 @@ function ServerVideoPlayer({ videoId }: { videoId: string }) {
         backgroundRepeat: "no-repeat",
         backgroundPosition: "center",
         backgroundSize: "cover",
+        position: "relative",
       }}
       aria-label="Video Player"
     >
+      {/* Server-side rendered iframe for immediate functionality */}
       <iframe
-        src={`${videoUrl}?background=1&autoplay=1&loop=1&byline=0&title=0&playsinline=1&controls=0`}
+        key={`iframe-${videoId}`}
+        src={`${videoUrl}?background=1&autoplay=1&loop=1&byline=0&title=0&playsinline=1&controls=0&muted=1`}
         allow="autoplay; fullscreen; picture-in-picture"
         allowFullScreen
         title="Vimeo Video Player"
-        className={`${styles.iframeHidden} ${styles.iframeVisible}`} // Apply both classes
-      ></iframe>
+        className={`${styles.iframeHidden} ${styles.iframeVisible}`}
+        style={{ width: '100%', height: '100%' }}
+      />
+      
+      {/* Client-side enhancement (only loads on client) */}
+      <VimeoPlayerClient key={`client-${videoId}`} videoId={videoId} />
     </div>
   );
 }
