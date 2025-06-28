@@ -14,7 +14,7 @@ interface FullPageHeroProps {
 }
 
 export default function FullPageHero({ content }: FullPageHeroProps) {
-  console.log('FullPageHero content:', content);
+
   return (
     <InViewAnim>
       <div
@@ -27,11 +27,7 @@ export default function FullPageHero({ content }: FullPageHeroProps) {
             const cleanMediaType = content.media_type?.replace(/[^\w]/g, '') || '';
             const cleanVdoID = content.vdoID?.replace(/[^\d]/g, '') || '';
             const cleanMediaUrl = content.media_url?.replace(/[^\w:\/.-]/g, '') || '';
-            
-            console.log('Cleaned media_source:', cleanMediaSource);
-            console.log('Cleaned media_type:', cleanMediaType);
-            console.log('Cleaned vdoID:', cleanVdoID);
-            console.log('Cleaned media_url:', cleanMediaUrl);
+          
             
             // Handle based on media_source field
             switch (cleanMediaSource) {
@@ -134,10 +130,6 @@ function ServerVideoPlayer({ videoId }: { videoId: string }) {
   const videoUrl = `https://player.vimeo.com/video/${cleanVideoId}`;
   const thumbnailUrl = `https://vumbnail.com/${cleanVideoId}.jpg`;
 
-  console.log('Original Video ID:', videoId);
-  console.log('Extracted Video ID:', cleanVideoId);
-  console.log('Video URL:', videoUrl);
-
   return (
     <div
       className={styles.reactPlayer}
@@ -150,42 +142,12 @@ function ServerVideoPlayer({ videoId }: { videoId: string }) {
       }}
       aria-label="Video Player"
     >
-      {/* Fallback content in case video doesn't load */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          color: 'white',
-          textAlign: 'center',
-          zIndex: 1,
-          background: 'rgba(0,0,0,0.7)',
-          padding: '20px',
-          borderRadius: '8px',
-          fontSize: '14px'
-        }}
-      >
-        <p>Loading video {cleanVideoId}...</p>
-        <small>If video doesn't load, it may have privacy restrictions</small>
-      </div>
-
       {/* Server-side rendered iframe for immediate functionality */}
       <iframe
         src={`${videoUrl}?autoplay=1&loop=1&muted=1&background=1&controls=0&byline=0&title=0&portrait=0&playsinline=1`}
         allow="autoplay; fullscreen; picture-in-picture"
         allowFullScreen
         title="Vimeo Video Player"
-        style={{
-          width: '100%',
-          height: '100%',
-          border: 'none',
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          zIndex: 2,
-          opacity: 1
-        }}
       />
       
       {/* Client-side enhancement (only loads on client) */}
