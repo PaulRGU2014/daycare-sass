@@ -24,33 +24,59 @@ export default function FullPageHero({ content }: FullPageHeroProps) {
           {/* Clean string values to handle Unicode characters */}
           {(() => {
             const cleanMediaSource = content.media_source?.replace(/[^\w]/g, '') || '';
+            const cleanMediaType = content.media_type?.replace(/[^\w]/g, '') || '';
             const cleanVdoID = content.vdoID?.replace(/[^\d]/g, '') || '';
             const cleanMediaUrl = content.media_url?.replace(/[^\w:\/.-]/g, '') || '';
             
             console.log('Cleaned media_source:', cleanMediaSource);
+            console.log('Cleaned media_type:', cleanMediaType);
             console.log('Cleaned vdoID:', cleanVdoID);
             console.log('Cleaned media_url:', cleanMediaUrl);
             
-            // Show video if we have a video ID, regardless of media_source value
-            if (cleanVdoID) {
-              return <ServerVideoPlayer videoId={cleanVdoID} />;
-            }
-            
-            // Show video if media_source is URL and we have a media_url
-            if (cleanMediaSource === "url" && cleanMediaUrl) {
-              return <ServerVideoPlayer videoId={cleanMediaUrl} />;
-            }
-            
-            // Show image if media_source is file and we have an image
-            if (cleanMediaSource === "file" && content.image?.asset && !cleanVdoID) {
-              return (
-                <Image
-                  src={content.image.asset._ref}
-                  alt={content.title}
-                  className={styles.image}
-                  priority={true}
-                />
-              );
+            // Handle based on media_source field
+            switch (cleanMediaSource) {
+              case 'file':
+                // Show image from file upload
+                if (content.image?.asset) {
+                  return (
+                    <Image
+                      src={content.image.asset._ref}
+                      alt={content.title}
+                      className={styles.image}
+                      priority={true}
+                    />
+                  );
+                }
+                break;
+                
+              case 'vdoID':
+                // Show video using video ID
+                if (cleanVdoID) {
+                  return <ServerVideoPlayer videoId={cleanVdoID} />;
+                }
+                break;
+                
+              case 'url':
+                // Show content from URL based on media_type
+                if (cleanMediaUrl) {
+                  if (cleanMediaType === 'video') {
+                    return <ServerVideoPlayer videoId={cleanMediaUrl} />;
+                  } else if (cleanMediaType === 'image') {
+                    return (
+                      <Image
+                        src={cleanMediaUrl}
+                        alt={content.title}
+                        className={styles.image}
+                        priority={true}
+                      />
+                    );
+                  }
+                }
+                break;
+                
+              default:
+                console.warn('Unknown media_source:', cleanMediaSource);
+                break;
             }
             
             return null;
