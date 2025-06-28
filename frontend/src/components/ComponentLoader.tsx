@@ -84,7 +84,7 @@ export default function ComponentLoader({ components }: { components: any }) {
 
         return (
           <Component
-            key={component._id}
+            key={component._id || `${component._type}-${index}`}
             {...component}
             content={componentContent}
           />

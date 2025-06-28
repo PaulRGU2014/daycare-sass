@@ -11,7 +11,7 @@ export const client = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: true,
+  useCdn: false, // Set to false when using drafts perspective
   token: token || undefined, // Use token only if available
   stega: {
     enabled: process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" ||
@@ -51,7 +51,7 @@ export async function sanityFetch<QueryResponse>({
     ...(isDraftMode &&
       ({
         token: token,
-        perspective: "previewDrafts",
+        perspective: "drafts",
         stega: true,
       } satisfies QueryOptions)),
     next: {

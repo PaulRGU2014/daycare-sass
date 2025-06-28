@@ -25,7 +25,7 @@
     height: 56.25vw;
     min-height: 100vh;
     min-width: 177.77vh;
-    transform: translate(-50%, -50%);
+    // transform: translate(-50%, -50%);
     object-fit: cover;
     border: none;
     top: 50%;
@@ -76,8 +76,9 @@
 .reactPlayer {
   position: absolute;
   top: 0;
+  left: 0;
   width: 100%;
-  padding-top: 100vh;
+  height: 100%;
 }
 
 .iframeHidden {

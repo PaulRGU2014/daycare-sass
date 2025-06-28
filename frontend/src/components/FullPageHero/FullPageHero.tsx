@@ -14,25 +14,47 @@ interface FullPageHeroProps {
 }
 
 export default function FullPageHero({ content }: FullPageHeroProps) {
-  // console.log(content);
+  console.log('FullPageHero content:', content);
   return (
     <InViewAnim>
       <div
         className={`${styles.component} ${styles[content.gradient]} ${styles[content.text_align]} ${content.is_full_height === false ? styles.halfHeight : ""}`}
       >
         <div className={styles.media} aria-label="Media Content">
-          {content.media_source === "file" && content.image?.asset && (
-            <Image
-              src={content.image.asset._ref}
-              alt={content.title}
-              className={styles.image}
-              priority={true}
-            />
-          )}
-          {content.media_source === "vdoID" && content.vdoID && (
-            <ServerVideoPlayer videoId={content.vdoID} />
-          )}
-          {/* Optionally handle the "url" case for media_url if needed */}
+          {/* Clean string values to handle Unicode characters */}
+          {(() => {
+            const cleanMediaSource = content.media_source?.replace(/[^\w]/g, '') || '';
+            const cleanVdoID = content.vdoID?.replace(/[^\d]/g, '') || '';
+            const cleanMediaUrl = content.media_url?.replace(/[^\w:\/.-]/g, '') || '';
+            
+            console.log('Cleaned media_source:', cleanMediaSource);
+            console.log('Cleaned vdoID:', cleanVdoID);
+            console.log('Cleaned media_url:', cleanMediaUrl);
+            
+            // Show video if we have a video ID, regardless of media_source value
+            if (cleanVdoID) {
+              return <ServerVideoPlayer videoId={cleanVdoID} />;
+            }
+            
+            // Show video if media_source is URL and we have a media_url
+            if (cleanMediaSource === "url" && cleanMediaUrl) {
+              return <ServerVideoPlayer videoId={cleanMediaUrl} />;
+            }
+            
+            // Show image if media_source is file and we have an image
+            if (cleanMediaSource === "file" && content.image?.asset && !cleanVdoID) {
+              return (
+                <Image
+                  src={content.image.asset._ref}
+                  alt={content.title}
+                  className={styles.image}
+                  priority={true}
+                />
+              );
+            }
+            
+            return null;
+          })()}
         </div>
         <div className={styles.wrapper}>
           <div className={styles.content}>
@@ -47,8 +69,48 @@ export default function FullPageHero({ content }: FullPageHeroProps) {
 
 // SSR-compatible video player component
 function ServerVideoPlayer({ videoId }: { videoId: string }) {
-  const videoUrl = `https://player.vimeo.com/video/${videoId}`;
-  const thumbnailUrl = `https://vumbnail.com/${videoId}.jpg`;
+  // Extract video ID from various Vimeo URL formats
+  const extractVideoId = (id: string) => {
+    if (!id) return '';
+    
+    // Handle various Vimeo URL formats
+    if (id.includes('vimeo.com')) {
+      // Handle manage URLs like https://vimeo.com/manage/videos/1096796987
+      const manageMatch = id.match(/vimeo\.com\/manage\/videos\/(\d+)/);
+      if (manageMatch) return manageMatch[1];
+      
+      // Handle regular URLs like https://vimeo.com/1096796987
+      const regularMatch = id.match(/vimeo\.com\/(?:.*\/)?(\d+)/);
+      if (regularMatch) return regularMatch[1];
+    }
+    
+    // Return as-is if it's already just the ID
+    return id.replace(/[^0-9]/g, '');
+  };
+
+  const cleanVideoId = extractVideoId(videoId);
+  
+  if (!cleanVideoId) {
+    console.error('Invalid video ID provided:', videoId);
+    return (
+      <div className={styles.reactPlayer} style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: '#f0f0f0',
+        color: '#666'
+      }}>
+        Invalid video ID
+      </div>
+    );
+  }
+
+  const videoUrl = `https://player.vimeo.com/video/${cleanVideoId}`;
+  const thumbnailUrl = `https://vumbnail.com/${cleanVideoId}.jpg`;
+
+  console.log('Original Video ID:', videoId);
+  console.log('Extracted Video ID:', cleanVideoId);
+  console.log('Video URL:', videoUrl);
 
   return (
     <div
@@ -62,19 +124,46 @@ function ServerVideoPlayer({ videoId }: { videoId: string }) {
       }}
       aria-label="Video Player"
     >
+      {/* Fallback content in case video doesn't load */}
+      <div
+        style={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          color: 'white',
+          textAlign: 'center',
+          zIndex: 1,
+          background: 'rgba(0,0,0,0.7)',
+          padding: '20px',
+          borderRadius: '8px',
+          fontSize: '14px'
+        }}
+      >
+        <p>Loading video {cleanVideoId}...</p>
+        <small>If video doesn't load, it may have privacy restrictions</small>
+      </div>
+
       {/* Server-side rendered iframe for immediate functionality */}
       <iframe
-        key={`iframe-${videoId}`}
-        src={`${videoUrl}?background=1&autoplay=1&loop=1&byline=0&title=0&playsinline=1&controls=0&muted=1`}
+        src={`${videoUrl}?autoplay=1&loop=1&muted=1&background=1&controls=0&byline=0&title=0&portrait=0&playsinline=1`}
         allow="autoplay; fullscreen; picture-in-picture"
         allowFullScreen
         title="Vimeo Video Player"
-        className={`${styles.iframeHidden} ${styles.iframeVisible}`}
-        style={{ width: '100%', height: '100%' }}
+        style={{
+          width: '100%',
+          height: '100%',
+          border: 'none',
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          zIndex: 2,
+          opacity: 1
+        }}
       />
       
       {/* Client-side enhancement (only loads on client) */}
-      <VimeoPlayerClient key={`client-${videoId}`} videoId={videoId} />
+      <VimeoPlayerClient videoId={cleanVideoId} />
     </div>
   );
 }
