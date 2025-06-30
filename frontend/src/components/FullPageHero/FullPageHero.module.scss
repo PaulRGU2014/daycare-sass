@@ -11,11 +11,13 @@
   @include scroll-animation($anim: fadeIn, $speed: 1000ms);
   &.halfHeight {
     height: 70vh;
+    max-height: 512px;
   }
+  border-bottom: 10px solid $honey-yellow;
 }
 
 .media {
-  position: relative;
+  position: absolute;
   width: 100%;
   height: 100%;
   z-index: -1;
@@ -41,28 +43,19 @@
     object-fit: cover;
   }
   &::before{
-    // I want an overlay that has a hexagon shape
+    // Honeycomb overlay with hexagonal windows to reveal video content
     content: "";
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.8) 0%,
-      rgba(255, 255, 255, 0.8) 100%
-    );
-    clip-path: polygon(
-      50% 0%,
-      100% 25%,
-      100% 75%,
-      50% 100%,
-      0% 75%,
-      0% 25%
-    );
     z-index: 1;
     transition: opacity 0.5s $ease-out-quint;
+    background-image: url('./assets/honeycombs.png');
+    background-size: auto 140%;
+    background-position: -30% center;
+    background-repeat: no-repeat;
   }
 }
 
