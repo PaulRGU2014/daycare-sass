@@ -6,7 +6,7 @@ html {
 }
 
 body {
-  background-color: $black;
+  background-color: $sky-blue;
   .content-area {
     display: flex;
     flex-direction: column;
@@ -134,7 +134,7 @@ a {
   margin: 0 0 20px 0;
   cursor: pointer;
   &:hover {
-    color: $yellow-100;
+    color: $leafy-green;
   }
   @include responsive(md) {
     font-size: 16px;
@@ -182,7 +182,7 @@ button {
   background: none;
   padding: 0;
   &:hover {
-    color: $yellow-300;
+    color: $cream-honey;
   }
   @include responsive(lg) {
     font-size: 16px;
@@ -210,7 +210,7 @@ button {
   width: 50px;
   height: 50px;
   border: 5px solid #ccc;
-  border-top: 5px solid $yellow-500; /* Change this color to your preference */
+  border-top: 5px solid $soft-nectar-orange; /* Change this color to your preference */
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-right: 20px;

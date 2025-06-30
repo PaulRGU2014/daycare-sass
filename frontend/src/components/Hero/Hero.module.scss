@@ -2,7 +2,7 @@
 
 .component {
     @include scroll-animation($anim: fromTop, $speed: 1000ms );
-    background-color: $lt-yellow;
+    background-color: $cream-honey;
     position: relative;
     z-index: 1;
     overflow: hidden;

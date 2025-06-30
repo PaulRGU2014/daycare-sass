@@ -6,7 +6,7 @@
   position: fixed;
   bottom: 0;
   width: 100%;
-  background-color: rgba($color: $gray-900, $alpha: 0.8);
+  background-color: rgba($color: $bee-black, $alpha: 0.8);
   color: #fff;
   padding: 20px;
   text-align: center;
@@ -21,7 +21,7 @@
     margin-top: 10px;
 
     button {
-      background-color: $red-100;
+      background-color: $honey-yellow;
       color: #fff;
       border: none;
       padding: 10px 20px;
@@ -30,7 +30,7 @@
       border-radius: 5px;
 
       &:nth-child(2) {
-        background-color: $gray-600;
+        background-color: $cream-honey;
       }
     }
   }
