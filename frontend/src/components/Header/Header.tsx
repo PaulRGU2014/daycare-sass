@@ -28,26 +28,39 @@ const Header: React.FC<HeaderProps> = ({ content }) => {
 
   const controlHeader = useCallback(() => {
     if (typeof window !== "undefined") {
-      if (window.scrollY > lastScrollY) {
-        // Scroll down
-        setIsVisible(false);
+      // Only apply hide/show logic after scrolling 100px
+      if (window.scrollY > 100) {
+        if (window.scrollY > lastScrollY) {
+          // Scroll down
+          setIsVisible(false);
+        } else {
+          // Scroll up
+          setIsVisible(true);
+        }
+
+        // Clear the previous timeout
+        if (scrollTimeout) {
+          clearTimeout(scrollTimeout);
+        }
+
+        // Set a new timeout to hide the header after 5 seconds of no scroll
+        const timeout = setTimeout(() => {
+          setIsVisible(false);
+        }, 3000);
+
+        setScrollTimeout(timeout);
       } else {
-        // Scroll up
+        // Keep header visible when scroll position is less than 100px
         setIsVisible(true);
+        
+        // Clear any existing timeout since we want to keep header visible
+        if (scrollTimeout) {
+          clearTimeout(scrollTimeout);
+          setScrollTimeout(null);
+        }
       }
+      
       setLastScrollY(window.scrollY);
-
-      // Clear the previous timeout
-      if (scrollTimeout) {
-        clearTimeout(scrollTimeout);
-      }
-
-      // Set a new timeout to hide the header after 5 seconds of no scroll
-      const timeout = setTimeout(() => {
-        setIsVisible(false);
-      }, 5000);
-
-      setScrollTimeout(timeout);
     }
   }, [lastScrollY, scrollTimeout]);
 
