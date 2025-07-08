@@ -68,7 +68,7 @@ const MenuDesktop: React.FC<MenuDesktopProps> = ({
         <div className={styles.logo}>
           <Link href="/" className={styles.logo_main} tabIndex={0}>
             <Image
-              src="/Logo_LT_BW.svg"
+              src="/bizybees-ai.svg"
               alt="Logo"
               width={120}
               height={80}
