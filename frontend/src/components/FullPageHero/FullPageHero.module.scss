@@ -57,6 +57,12 @@
     background-position: -400px center;
     background-repeat: no-repeat;
   }
+  @include responsive (xs) {
+    &::before {
+      background: none;
+    }
+    
+  }
 }
 
 .reactPlayer {
