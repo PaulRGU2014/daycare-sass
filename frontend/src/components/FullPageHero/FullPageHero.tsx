@@ -80,8 +80,8 @@ export default function FullPageHero({ content }: FullPageHeroProps) {
         </div>
         <div className={styles.wrapper}>
           <div className={styles.content}>
-            <h3 tabIndex={0}>{content.title}</h3>
-            <h5 tabIndex={0}>{content.subtitle}</h5>
+            {/* <h3 tabIndex={0}>{content.title}</h3>
+            <h5 tabIndex={0}>{content.subtitle}</h5> */}
           </div>
         </div>
       </div>
