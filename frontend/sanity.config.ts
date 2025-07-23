@@ -9,7 +9,7 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { presentationTool } from "sanity/presentation";
 import { media } from "sanity-plugin-media";
-import { Logo_BZBees } from "./public/Logo_BZBees";
+import { Logo_BW } from "./public/Logo_BW";
 
 // Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
 import { apiVersion, dataset, projectId } from "./src/sanity/env";
@@ -23,7 +23,7 @@ export default defineConfig({
   dataset,
   title: "Bizybee Admin Panel",
   // Add and edit the content schema in the './sanity/schemaTypes' folder
-  icon: Logo_BZBees,
+  icon: Logo_BW,
   schema,
   plugins: [
     structureTool({
