@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, type JSX } from "react";
 import Link from "@/utils/LinkWrapper/LinkWrapper";
 import Image from "next/image";
 import { BsChevronCompactDown, BsCart3 } from "react-icons/bs";
