@@ -1,12 +1,13 @@
+"use client";
+import dynamic from "next/dynamic";
 import styles from "./FullPageHero.module.scss";
 import InViewAnim from "./../../utils/InViewAnim/InViewAnim";
 import Image from "@/utils/ImageLoader/ImageLoader";
-import dynamic from "next/dynamic";
 
 // Dynamic import of the enhanced video player (client-side only)
 const VimeoPlayerClient = dynamic(() => import('./VimeoPlayerClient'), {
-  ssr: false,
-  loading: () => null
+    ssr: false,
+    loading: () => null
 });
 
 interface FullPageHeroProps {
