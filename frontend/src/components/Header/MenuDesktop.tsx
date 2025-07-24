@@ -241,21 +241,6 @@ const MenuDesktop: React.FC<MenuDesktopProps> = ({
             </li>
           ))}
         </ul>
-        <div className={styles.features}>
-          <Link
-            className={styles.menuButton}
-            href={content?.menu_btn?.btn_url}
-            target={
-              content?.menu_btn?.is_external === true ? "_blank" : "_self"
-            }
-            style={{
-              animationDelay: `${content?.menu_list?.length * 150 + 750}ms`,
-            }}
-            tabIndex={0}
-          >
-            {content?.menu_btn?.btn_text}
-          </Link>
-        </div>
       </div>
     </header>
   );

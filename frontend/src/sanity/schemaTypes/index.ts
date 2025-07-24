@@ -11,7 +11,6 @@ import { type SchemaTypeDefinition } from 'sanity'
 	import { fullPageZoom } from './fullPageZoom';
 	import { fullPageHero } from './fullPageHero';
 	import { ctasCarousel } from './ctasCarousel';
-	import { ctaTitleImg } from './ctaTitleImg';
 import {galleryCollage} from './galleryCollage'
 import {pages} from './pages'
 import {footer} from './footer'
@@ -36,7 +35,6 @@ gridLinksCarousel,
 fullPageZoom,
 fullPageHero,
 ctasCarousel,
-ctaTitleImg,
     hardcodedBlocks,
      footer, 
      header, 

@@ -96,7 +96,6 @@ export default defineConfig({
             //         S.documentTypeListItem("twoColumnSlider"),
             //         S.documentTypeListItem("textTwoImages"),
             //         S.documentTypeListItem("textImageButton"),
-            //         S.documentTypeListItem("ctaTitleImg"),
             //         S.documentTypeListItem("galleryCollage"),
             //       ])
             //   ),

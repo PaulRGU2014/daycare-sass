@@ -9,7 +9,6 @@
 	import FullPageZoom from './FullPageZoom/FullPageZoom';
 	import FullPageHero from './FullPageHero/FullPageHero';
 	import CtasCarousel from './CtasCarousel/CtasCarousel';
-	import CtaTitleImg from './CtaTitleImg/CtaTitleImg';
 	import ContentBubbles from './ContentBubbles/ContentBubbles';
 import Hero from "./Hero/Hero";
 import Footer from "./Footer/Footer";
@@ -43,7 +42,6 @@ const componentMap: { [key: string]: React.ComponentType<any> } = {
 	fullPageZoom: FullPageZoom,
 	fullPageHero: FullPageHero,
 	ctasCarousel: CtasCarousel,
-	ctaTitleImg: CtaTitleImg,
 	contentBubbles: ContentBubbles,
   hero: Hero,
   footer: Footer,

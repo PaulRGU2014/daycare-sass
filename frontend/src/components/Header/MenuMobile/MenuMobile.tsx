@@ -56,7 +56,7 @@ function MenuContent({
       <ul className={styles.content} ref={menuRef}>
         <Link href="/" className={styles.logo_main}>
           <Image
-            src="/Logo_LT_BW.svg"
+            src="/bizybees-ai.svg"
             alt="Logo"
             width={250}
             height={175}
@@ -119,19 +119,6 @@ function MenuContent({
             )}
           </li>
         ))}
-        <li
-          className={styles.menuButton_wrapper}
-          style={{
-            transitionDelay: isMenuOpening ? `${(content.menu_list?.length + 4) * 100}ms` : "0ms",
-            transform: isMenuOpen ? "translateY(0px)" : "translateY(20px)",
-            opacity: isMenuOpen ? 1 : 0
-          }}
-          onClick={() => {
-            setIsMenuOpen(false);
-          }}
-        >
-          <Link className={styles.menuButton} href={content?.menu_btn?.btn_url} target={content?.menu_btn?.is_external === true ? "_blank" : "_self"}>{content?.menu_btn?.btn_text}</Link>
-        </li>
       </ul>
     </div>
   );

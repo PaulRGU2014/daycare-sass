@@ -26,7 +26,6 @@ export const pages = defineType({
       of: [
         //associateHere
         { type: "contentBubbles" },
-        { type: "ctaTitleImg" },
         { type: "ctasCarousel" },
         { type: "fullPageHero" },
         { type: "fullPageZoom" },
@@ -73,7 +72,6 @@ export const pages = defineType({
               title: "Media Components",
               of: [
                 //mediaComponent
-                "ctaTitleImg",
                 "galleryCollage",
                 "textAndImage",
                 "textImageButton",
