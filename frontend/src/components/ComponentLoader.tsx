@@ -1,4 +1,5 @@
 //importHere
+	import SubscriptionForm from './SubscriptionForm/SubscriptionForm';
 	import RichTextComp from './RichTextComp/RichTextComp';
   import ContactForm from './ContactForm/ContactForm';
 	import FullPageHero from './FullPageHero/FullPageHero';
@@ -6,6 +7,7 @@ import Footer from "./Footer/Footer";
 
 const hardcodedComponents = {
   //hardCodedHere
+	subscriptionForm: SubscriptionForm,
   contactForm: ContactForm,
 };
 
@@ -25,12 +27,15 @@ const componentMap: { [key: string]: React.ComponentType<any> } = {
   hardcodedBlocks: HardcodedComponent, // Add HardcodedComponent to the componentMap
 };
 
+console.log("Hardcoded components:", hardcodedComponents);
+
 export default function ComponentLoader({ components }: { components: any }) {
+
+  console.log(components);
+
   if (!components) {
     return null;
   }
-
-  // console.log(components);
 
   return (
     <>
