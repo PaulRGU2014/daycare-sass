@@ -6,7 +6,12 @@ html {
 }
 
 body {
-  background-color: $bee-brown;
+  background: linear-gradient(
+    to right,
+    rgba($bee-brown, 1),
+    rgba($bee-brown, 0.3),
+    rgba($bee-brown, 1)
+  );
   .content-area {
     display: flex;
     flex-direction: column;
