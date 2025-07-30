@@ -25,21 +25,9 @@ export const pages = defineType({
       type: "array",
       of: [
         //associateHere
-        { type: "contentBubbles" },
-        { type: "ctasCarousel" },
         { type: "fullPageHero" },
-        { type: "fullPageZoom" },
-        { type: "galleryCollage" },
-        { type: "gridLinksCarousel" },
         { type: "hardcodedBlocks" },
-        { type: "hero" },
-        { type: "heroBannerImg" },
-        { type: "resume" },
         { type: "richTextComp" },
-        { type: "textAndImage" },
-        { type: "textImageButton" },
-        { type: "textTwoImages" },
-        { type: "twoColumnSlider" },
       ],
       options: {
         insertMenu: {
@@ -51,10 +39,7 @@ export const pages = defineType({
               title: "Hero Components",
               of: [
                 //heroComponent                
-                "hero",
                 "fullPageHero",
-                "fullPageZoom",
-                "heroBannerImg",
               ],
             },
             {
@@ -62,9 +47,6 @@ export const pages = defineType({
               title: "Carousel Components",
               of: [
                 //carouselComponent
-                "contentBubbles",
-                "ctasCarousel",
-                "gridLinksCarousel",
               ],
             },
             {
@@ -72,11 +54,6 @@ export const pages = defineType({
               title: "Media Components",
               of: [
                 //mediaComponent
-                "galleryCollage",
-                "textAndImage",
-                "textImageButton",
-                "textTwoImages",
-                "twoColumnSlider",
               ],
             },
             {
@@ -85,7 +62,6 @@ export const pages = defineType({
               of: [
                 //otherComponent
                 "hardcodedBlocks",
-                "resume",
                 "richTextComp",
               ],
             },
