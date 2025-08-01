@@ -19,7 +19,6 @@
     "@sanity/client": "^7.8.1",
     "@sanity/code-input": "^5.1.2",
     "@sanity/dashboard": "^4.1.4",
-    "@sanity/default-layout": "^2.36.2",
     "@sanity/image-url": "^1.1.0",
     "@sanity/ui": "^3.0.5",
     "@sanity/vision": "^4.2.0",
@@ -79,21 +78,5 @@
     "eslint-config-prettier": "^9.1.0",
     "sass": "^1.81.0",
     "typescript": "^5.6.3"
-  },
-  "overrides": {
-    "@sanity/schema": "4.2.0",
-    "@sanity/types": "4.2.0",
-    "@sanity/base": {
-      "@sanity/schema": "4.2.0",
-      "@sanity/types": "4.2.0"
-    },
-    "@sanity/validation": {
-      "@sanity/schema": "4.2.0",
-      "@sanity/types": "4.2.0"
-    },
-    "@sanity/default-layout": {
-      "@sanity/schema": "4.2.0",
-      "@sanity/types": "4.2.0"
-    }
   }
 }
