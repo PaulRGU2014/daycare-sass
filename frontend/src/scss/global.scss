@@ -139,7 +139,7 @@ a {
   margin: 0 0 20px 0;
   cursor: pointer;
   &:hover {
-    color: $leafy-green;
+    color: $bee-green;
   }
   @include responsive(md) {
     font-size: 16px;
@@ -187,7 +187,7 @@ button {
   background: none;
   padding: 0;
   &:hover {
-    color: $cream-honey;
+    color:$bee-cream;
   }
   @include responsive(lg) {
     font-size: 16px;
