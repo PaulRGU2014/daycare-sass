@@ -16,21 +16,14 @@ const comicNeue = Comic_Neue({
 
 type RootLayoutProps = {
   children: React.ReactNode;
-  params: { lang: string }
 };
 
-
-
-export async function generateStaticParams() {
-  return [{ lang: 'en' }, { lang: 'th' }]
-}
-
-
-export default async function RootLayout({ children, params}: RootLayoutProps) {
-
+export default async function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" suppressHydrationWarning={true} className={comicNeue.className}>
-      <link rel="icon" href="/favicon.ico" sizes="any" />
+      <head>
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+      </head>
       <body suppressHydrationWarning={true}>
           {children}
         <CookieBanner />
