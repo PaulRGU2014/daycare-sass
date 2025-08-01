@@ -8,12 +8,14 @@ import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { presentationTool } from "sanity/presentation";
+import { dashboardTool } from "@sanity/dashboard";
 import { Logo_BW } from "./public/Logo_BW";
 
 // Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
 import { apiVersion, dataset, projectId } from "./src/sanity/env";
 import { schema } from "./src/sanity/schemaTypes";
 import { structure } from "./src/sanity/structure";
+import { dashboardConfig } from "./src/sanity/dashboardConfig";
 
 export default defineConfig({
   basePath: "/admin",
@@ -49,6 +51,7 @@ export default defineConfig({
               .child(S.document().schemaType("footer").documentId("footer")),
           ]),
     }),
+    dashboardTool(dashboardConfig),
     // Vision is for querying with GROQ from inside the Studio
     // https://www.sanity.io/docs/the-vision-plugin
     visionTool({ defaultApiVersion: apiVersion }),

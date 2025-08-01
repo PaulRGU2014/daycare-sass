@@ -1,0 +1,28 @@
+import recentSubscribers from './widgets/recentSubscribers'
+import subscriberChart from './widgets/subscriberChart'
+
+export const dashboardConfig = {
+  widgets: [
+    // Our custom widgets
+    recentSubscribers,
+    subscriberChart,
+
+    // A built-in widget that displays project information
+    {
+      name: 'project-info',
+      layout: {width: 'medium' as const},
+    },
+
+    // A built-in widget that lists the 5 most recently created subscriptions
+    {
+      name: 'document-list',
+      options: {
+        title: 'Recent Submissions',
+        order: '_createdAt desc',
+        limit: 5,
+        types: ['subscriptionForm']
+      },
+      layout: {width: 'medium' as const},
+    }
+  ]
+}
