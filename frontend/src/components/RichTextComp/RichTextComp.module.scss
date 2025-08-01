@@ -1,17 +1,19 @@
 @use "../../scss/helpers/import" as *;
 
 .component {
-  width: 100%;
-  background-color: $white;
+  & {
+    width: 100%;
+    background-color: $white;
+    margin: {
+      top: -1px;
+      bottom: -1px;
+    }
+  }
   &.dark {
     background-color: $black;
   }
   &.fullHeight {
     height: 100vh;
-  }
-  margin: {
-    top: -1px;
-    bottom: -1px;
   }
   @include responsive (md) {
     &.fullHeight {
@@ -22,16 +24,18 @@
 
 .wrapper {
   @include centered($max-width);
-  height: 100%;
-  margin: {
-    top: 0;
-    bottom: 0;
+  & {
+    height: 100%;
+    margin: {
+      top: 0;
+      bottom: 0;
+    }
+    padding: $standard-vertical-spacing 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
   }
-  padding: $standard-vertical-spacing 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
 }
 
 .richtext {
@@ -40,11 +44,13 @@
 
 .richtext > * {
   @include scroll-animation(
-    $anim: fromTop, 
-    $sequence: 120ms, 
+    $anim: fromTop,
+    $sequence: 120ms,
     $speed: 1000ms
   );
-  color: $black;
+  & {
+    color: $black;
+  }
   .dark & {
     color: $white;
   }

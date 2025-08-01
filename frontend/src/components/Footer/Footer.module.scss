@@ -1,4 +1,4 @@
-@import "../../scss/helpers/import";
+@use '../../scss/helpers/import' as *;
 
 .component {
   // display: flex;
@@ -22,15 +22,17 @@
 
 .inner {
   @include centered($max-width);
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: 1fr auto;
-  column-gap: 40px;
-  row-gap: 30px;
-  position: relative;
-  overflow: hidden;
-  padding: 50px 0px;
   @include scroll-animation($anim: fromTop, $speed: 1000ms, $delay: 250ms);
+  & {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 1fr auto;
+    column-gap: 40px;
+    row-gap: 30px;
+    position: relative;
+    overflow: hidden;
+    padding: 50px 0px;
+  }
   p {
     color: $black;
     max-width: 70%;

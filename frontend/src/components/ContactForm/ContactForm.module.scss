@@ -1,11 +1,13 @@
-@import '../../scss/helpers/import';
+@use '../../scss/helpers/import' as *;
 
 .component{
     background-color: $black;
 }
 .wrapper{
     @include centered($max-width);
-    padding: 60px 0;
+    & {
+        padding: 60px 0;
+    }
 }
 
 .inner{
@@ -38,8 +40,10 @@
     color: $white;
     &_wrapper{
         @include scroll-animation($anim: fromTop, $speed: 1000ms, );
-        transition-delay: 100ms;
-        width: 75%;
+        & {
+            transition-delay: 100ms;
+            width: 75%;
+        }
     }
     button {
         @extend %button;
