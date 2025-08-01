@@ -36,7 +36,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
           </>
         )}
       </body>
-      <GoogleAnalytics gaId="G-606GP5V2VM" />
+      <GoogleAnalytics gaId="G-V414GTG53H" />
     </html>
   )
 }
