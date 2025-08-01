@@ -80,5 +80,20 @@
     "sass": "^1.81.0",
     "typescript": "^5.6.3"
   },
-  "overrides": {}
+  "overrides": {
+    "@sanity/schema": "4.2.0",
+    "@sanity/types": "4.2.0",
+    "@sanity/base": {
+      "@sanity/schema": "4.2.0",
+      "@sanity/types": "4.2.0"
+    },
+    "@sanity/validation": {
+      "@sanity/schema": "4.2.0",
+      "@sanity/types": "4.2.0"
+    },
+    "@sanity/default-layout": {
+      "@sanity/schema": "4.2.0",
+      "@sanity/types": "4.2.0"
+    }
+  }
 }
