@@ -77,8 +77,6 @@ export default async function Page() {
     );
   }
 
-  console.log("Page data:", data[0].components);
-
   return (
     <>
       {/* <Header content={(data[0].menu as any)} /> */}

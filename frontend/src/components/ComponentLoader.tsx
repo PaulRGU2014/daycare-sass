@@ -11,8 +11,9 @@ const hardcodedComponents = {
   contactForm: ContactForm,
 };
 
-function HardcodedComponent({ block_title, ...props }: { block_title: keyof typeof hardcodedComponents }) {
-  const Component = hardcodedComponents[block_title];
+function HardcodedComponent({ block_title, ...props }: { block_title: string, [key: string]: any }) {
+  const cleanBlockTitle = block_title ? block_title.replace(/[^a-zA-Z0-9]/g, '') : '';
+  const Component = hardcodedComponents[cleanBlockTitle as keyof typeof hardcodedComponents];
   if (!Component) {
     return <div>Component not found</div>;
   }
@@ -21,13 +22,12 @@ function HardcodedComponent({ block_title, ...props }: { block_title: keyof type
 
 const componentMap: { [key: string]: React.ComponentType<any> } = {
   //associateHere
+	subscriptionForm: SubscriptionForm,
 	richTextComp: RichTextComp,
 	fullPageHero: FullPageHero,
   footer: Footer,
   hardcodedBlocks: HardcodedComponent, // Add HardcodedComponent to the componentMap
 };
-
-console.log("Hardcoded components:", hardcodedComponents);
 
 export default function ComponentLoader({ components }: { components: any }) {
 
