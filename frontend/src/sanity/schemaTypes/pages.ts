@@ -25,7 +25,6 @@ export const pages = defineType({
       type: "array",
       of: [
         //associateHere
-	{ type : 'subscriptionForm' },
         { type: "fullPageHero" },
         { type: "hardcodedBlocks" },
         { type: "richTextComp" },
