@@ -20,19 +20,34 @@ export const subscriptionForm = defineType({
       readOnly: true,
       initialValue: 'Component Information Description',
     }),
-    defineField({
-      name: 'title',
+    {
+      
+      name: 'email',
+      title: 'Email Address',
       type: 'string',
-    }),
-    defineField({
-      name: 'theme',
-      type: 'string',
-      description: 'Description here',
+      validation: Rule => Rule.required().email(),
+    },
+    {
+      name: 'createdAt',
+      title: 'Subscribed At',
+      type: 'datetime',
       options: {
-        list: ['light', 'dark'],
-        layout: 'radio',
+        dateFormat: 'YYYY-MM-DD HH:mm',
       },
-      initialValue: 'light',
-    }),
+    },
+    {
+      name: 'source',
+      title: 'Source',
+      type: 'string',
+      description: 'Where this sign-up originated (e.g. footer form, modal)',
+    },
+    {
+      name: 'tags',
+      title: 'Tags',
+      type: 'array',
+      of: [{ type: 'string' }],
+      description: 'Optional tags for segmenting subscribers',
+    },
+
   ],
 })
