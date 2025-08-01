@@ -37,5 +37,5 @@ function RecentSubscribers() {
 export default {
   name: 'recent-subscribers',
   component: RecentSubscribers,
-  layout: {width: 'medium'}
+  layout: {width: 'medium' as const}
 }

@@ -81,5 +81,5 @@ function SubscriberChart() {
 export default {
   name: 'subscriber-chart',
   component: SubscriberChart,
-  layout: {width: 'large'}
+  layout: {width: 'large' as const}
 }
