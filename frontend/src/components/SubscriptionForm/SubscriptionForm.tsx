@@ -10,7 +10,7 @@ interface SubscriptionFormProps {
 
 export default function SubscriptionForm({content}: SubscriptionFormProps) {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error' | 'already-subscribed'>('idle');
   const [message, setMessage] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -37,8 +37,14 @@ export default function SubscriptionForm({content}: SubscriptionFormProps) {
         setMessage(data.message || 'Successfully subscribed!');
         setEmail('');
       } else {
-        setStatus('error');
-        setMessage(data.error || 'Something went wrong. Please try again.');
+        // Check if it's a duplicate subscription
+        if (data.alreadySubscribed) {
+          setStatus('already-subscribed');
+          setMessage(data.error || 'This email is already subscribed to our newsletter.');
+        } else {
+          setStatus('error');
+          setMessage(data.error || 'Something went wrong. Please try again.');
+        }
       }
     } catch (error) {
       setStatus('error');
@@ -68,7 +74,11 @@ export default function SubscriptionForm({content}: SubscriptionFormProps) {
           </button>
         </form>
         {message && (
-          <p className={`${styles.message} ${status === 'success' ? styles.success : styles.error}`}>
+          <p className={`${styles.message} ${
+            status === 'success' ? styles.success :
+            status === 'already-subscribed' ? styles.warning :
+            styles.error
+          }`}>
             {message}
           </p>
         )}

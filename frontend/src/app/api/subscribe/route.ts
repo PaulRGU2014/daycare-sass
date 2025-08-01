@@ -25,13 +25,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create a new document in Sanity
-    const document = {
-      _type: 'subscriptionForm',
-      email: email,
-      createdAt: new Date().toISOString(),
-    };
-
     // Create a write-enabled client for this operation
     const writeClient = createClient({
       projectId,
@@ -41,14 +34,37 @@ export async function POST(request: NextRequest) {
       token: process.env.SANITY_API_WRITE_TOKEN, // Use write token for creating documents
     });
 
+    // Check if email already exists
+    const existingSubscription = await writeClient.fetch(
+      `*[_type == "subscriptionForm" && email == $email][0]`,
+      { email }
+    );
+
+    if (existingSubscription) {
+      return NextResponse.json(
+        {
+          error: 'This email is already subscribed to our newsletter.',
+          alreadySubscribed: true
+        },
+        { status: 409 } // Conflict status code
+      );
+    }
+
+    // Create a new document in Sanity
+    const document = {
+      _type: 'subscriptionForm',
+      email: email,
+      createdAt: new Date().toISOString(),
+    };
+
     // Use the client's create method to save the document
     const createdDocument = await writeClient.create(document);
 
     // Return success response with the created document
     return NextResponse.json(
-      { 
+      {
         message: 'Successfully subscribed!',
-        document: createdDocument 
+        document: createdDocument
       },
       { status: 201 }
     );

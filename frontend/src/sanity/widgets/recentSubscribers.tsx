@@ -12,8 +12,8 @@ function RecentSubscribers() {
   const [subs, setSubs] = useState<Subscriber[]>([])
 
   useEffect(() => {
-    // Fetch the 5 most recent subscribers of type 'subscriptionForm'
-    client.fetch<Subscriber[]>(`*[_type == "subscriptionForm"] | order(createdAt desc)[0...5]{_id, email, createdAt}`)
+    // Fetch all subscribers of type 'subscriptionForm'
+    client.fetch<Subscriber[]>(`*[_type == "subscriptionForm"] | order(createdAt desc){_id, email, createdAt}`)
       .then(setSubs)
       .catch(console.error)
   }, [])
@@ -21,14 +21,16 @@ function RecentSubscribers() {
   return (
     <Card padding={4} shadow={1} tone="default">
       <Stack space={3}>
-        <Text size={2} weight="semibold">Recent Subscribers</Text>
-        {subs.length > 0 ? (
-          subs.map((s) => (
-            <Text key={s._id}>{s.email} — {new Date(s.createdAt).toLocaleString()}</Text>
-          ))
-        ) : (
-          <Text>No subscribers yet.</Text>
-        )}
+        <Text size={2} weight="semibold">All Subscribers</Text>
+        <Stack space={2} style={{ maxHeight: '400px', overflowY: 'auto' }}>
+          {subs.length > 0 ? (
+            subs.map((s) => (
+              <Text key={s._id}>{s.email} — {new Date(s.createdAt).toLocaleString()}</Text>
+            ))
+          ) : (
+            <Text>No subscribers yet.</Text>
+          )}
+        </Stack>
       </Stack>
     </Card>
   )

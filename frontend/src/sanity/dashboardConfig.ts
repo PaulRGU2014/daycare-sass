@@ -1,5 +1,6 @@
 import recentSubscribers from './widgets/recentSubscribers'
 import subscriberChart from './widgets/subscriberChart'
+import csvExport from './widgets/csvExport'
 import type { DashboardPluginConfig } from '@sanity/dashboard'
 
 export const dashboardConfig: DashboardPluginConfig = {
@@ -7,6 +8,7 @@ export const dashboardConfig: DashboardPluginConfig = {
     // Our custom widgets
     recentSubscribers,
     subscriberChart,
+    csvExport,
 
     // A built-in widget that displays project information
     {
