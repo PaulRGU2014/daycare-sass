@@ -139,7 +139,7 @@ a {
   margin: 0 0 20px 0;
   cursor: pointer;
   &:hover {
-    color: $bee-green;
+    color: $bee-honey;
   }
   @include responsive(md) {
     font-size: 16px;
@@ -215,7 +215,7 @@ button {
   width: 50px;
   height: 50px;
   border: 5px solid #ccc;
-  border-top: 5px solid $soft-nectar-orange; /* Change this color to your preference */
+  border-top: 5px solid $bee-honey; /* Change this color to your preference */
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-right: 20px;

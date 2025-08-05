@@ -11,6 +11,8 @@
 }
 
 .wrapper {
+  @include scroll-animation($anim: fromTop, $speed: 1000ms, $delay: 250ms);
+
   & {
     border: 4px solid $bee-brown;
     background-color: $bee-lt-yellow;

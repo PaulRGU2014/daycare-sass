@@ -70,6 +70,7 @@
   //   top: $standard-vertical-spacing;
   //   bottom: $standard-vertical-spacing;
   // }
+  @include scroll-animation($anim: fromTop, $speed: 1000ms, $delay: 250ms);
   @include centered($max-width);
   @include responsive(md) {
     align-items: center;
@@ -100,7 +101,7 @@
     background-position: center 25px;
     background-repeat: no-repeat;
     filter: drop-shadow(0 4px 16px rgba(255, 255, 255, 0.8));
-  }  
+  }
   @include scroll-animation(
     $anim: fromBottom,
     $sequence: 60ms,
