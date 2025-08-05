@@ -1,11 +1,11 @@
 
 import { type SchemaTypeDefinition } from 'sanity'
 //importHere
-	import { richTextComp } from './richTextComp';
-	import { fullPageHero } from './fullPageHero';
+	import { richTextComp } from '../../components/RichTextComp/richTextComp.schema';
+	import { fullPageHero } from '../../components/FullPageHero/fullPageHero.schema';
 import {pages} from './pages'
-import {footer} from './footer'
-import {header} from './header'
+import {footer} from '../../components/Footer/footer.schema'
+import {header} from '../../components/Header/header.schema'
 import {hardcodedBlocks} from './hardcodedBlocks'
 
 

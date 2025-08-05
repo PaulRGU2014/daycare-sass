@@ -1,5 +1,5 @@
 import { defineField, defineType } from 'sanity'
-import {ComponentName} from './preview/ComponentName'
+import {ComponentName} from '../../sanity/schemaTypes/preview/ComponentName'
 
 export const fullPageHero = defineType({
   name: 'fullPageHero',

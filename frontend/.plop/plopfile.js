@@ -23,7 +23,7 @@ module.exports = (plop) => {
       const actions = [
         {
           type: "add",
-          path: "../src/sanity/schemaTypes/{{camelCase name}}.ts",
+          path: "../src/components/{{pascalCase name}}/{{camelCase name}}.schema.ts",
           templateFile: "./sanityfield.hbs",
         },
         {
@@ -31,7 +31,7 @@ module.exports = (plop) => {
           path: "../src/sanity/schemaTypes/index.ts",
           pattern: /\/\/importHere/,
           template:
-            "\timport { {{camelCase name}} } from './{{camelCase name}}';",
+            "\timport { {{camelCase name}} } from '../../components/{{pascalCase name}}/{{camelCase name}}.schema';",
         },
         {
           type: "append",
