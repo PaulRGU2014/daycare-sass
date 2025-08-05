@@ -1,21 +1,23 @@
 @use "../../scss/helpers/import" as *;
 
 .component {
-}
-
-.wrapper {
-  @include centered(600px);
+  @include centered($max-width);
   & {
     margin: {
       top: $standard-vertical-spacing;
       bottom: $standard-vertical-spacing;
     }
   }
+}
+
+.wrapper {
   & {
     border: 4px solid $bee-brown;
     background-color: $bee-lt-yellow;
     padding: 15px 30px;
     border-radius: 30px;
+    max-width: 600px;
+    margin: 0 auto;
   }
   h3 {
     text-align: center;
@@ -26,13 +28,13 @@
     text-align: left;
     margin-bottom: 20px;
   }
-  
+
   form {
     display: flex;
     flex-direction: column;
     gap: 15px;
   }
-  
+
   input[type="email"] {
     padding: 12px;
     border: 2px solid $bee-green;
@@ -47,7 +49,7 @@
       cursor: not-allowed;
     }
   }
-  
+
   button {
     padding: 12px 24px;
     background-color: $bee-green;
@@ -58,17 +60,17 @@
     font-weight: 600;
     cursor: pointer;
     transition: background-dk-color 0.2s ease;
-    
+
     &:hover:not(:disabled) {
       background-color: $bee-dk-green;
     }
-    
+
     &:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
   }
-  
+
   .message {
     padding: 12px;
     border-radius: 8px;
@@ -76,25 +78,25 @@
     font-weight: 500;
     text-align: center;
   }
-  
+
   .success {
     background-color: $bee-cream;
     color: $bee-green;
     border: 1px solid $bee-honey;
   }
-  
+
   .error {
     background-color: $bee-pink;
     color: $bee-red;
     border: 1px solid $bee-purple;
   }
-  
+
   .warning {
     background-color: $bee-cream;
     color: $bee-honey;
     border: 1px solid $bee-honey;
   }
-  
+
   .note {
     font-size: 14px;
     color: $lt-black;

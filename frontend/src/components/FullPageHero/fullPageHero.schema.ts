@@ -89,37 +89,6 @@ export const fullPageHero = defineType({
         },
       ],
       hidden: ({ parent }) => parent?.media_source !== 'file',
-    }),
-    defineField({
-      name: 'is_full_height',
-      title: 'Full Height',
-      description: 'Set to true for full height hero section',
-      type: 'boolean',
-      initialValue: true,
-    }),    
-    defineField({
-      name: 'gradient',
-      title: 'Gradient',
-      type: 'string',
-      options: {
-        list: [
-          { title: 'Top', value: 'top' },
-          { title: 'Bottom', value: 'bottom' },
-          { title: 'Both', value: 'both' },
-        ],
-        layout: 'radio',
-      },
-      initialValue: 'bottom',
-    }),
-    defineField({
-      name: 'text_align',
-      title: 'Text Alignment',
-      type: 'string',
-      options: {
-        list: ['left', 'center', 'right'],
-        layout: 'radio',
-      },
-      initialValue: 'right',
-    }),
+    })
   ],
 })

@@ -33,22 +33,6 @@ export default function Footer({
             </nav>
             <div className={styles.social_wrapper} aria-label="Social Media Links">
               <Link
-                href="https://github.com/PaulRGU2014"
-                className={styles.social}
-                target="_blank"
-                aria-label="GitHub"
-              >
-                <Icon icon_name="github" />
-              </Link>
-              <Link
-                href="https://www.linkedin.com/company/krupaul/"
-                className={styles.social}
-                target="_blank"
-                aria-label="LinkedIn"
-              >
-                <Icon icon_name="linkedin" />
-              </Link>
-              <Link
                 href="https://www.facebook.com/krupaul.official/"
                 className={styles.social}
                 target="_blank"
