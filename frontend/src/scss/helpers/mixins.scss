@@ -10,9 +10,11 @@
 }
 
 @mixin centered($width, $padding: 30px) {
-  width: 100%;
-  max-width: $width;
-  margin: 0 auto;
+  & {
+    width: 100%;
+    max-width: $width;
+    margin: 0 auto;
+  }
   @media (max-width: calc(#{$width} + #{$padding} * 2)) {
     width: calc(100% - #{$padding} * 2);
     margin-left: $padding;
@@ -23,21 +25,33 @@
 @mixin responsive($size, $range: false, $min: false) {
   @if meta.type-of($size) == number {
     @if $min {
-      @media (min-width: $size) { @content; }
+      @media (min-width: $size) {
+        @content;
+      }
     } @else {
-      @media (max-width: $size) { @content; }
+      @media (max-width: $size) {
+        @content;
+      }
     }
   } @else {
     @if map.has-key($breakpoints, $size) {
       $bp: map.get($breakpoints, $size);
       @if meta.type-of($bp) == number {
-        @media (max-width: $bp) { @content; }
+        @media (max-width: $bp) {
+          @content;
+        }
       } @else if map.has-key($bp, min) and map.has-key($bp, max) and $range {
-        @media (min-width: map.get($bp, min)) and (max-width: map.get($bp, max)) { @content; }
+        @media (min-width: map.get($bp, min)) and (max-width: map.get($bp, max)) {
+          @content;
+        }
       } @else if map.has-key($bp, max) {
-        @media (max-width: map.get($bp, max)) { @content; }
+        @media (max-width: map.get($bp, max)) {
+          @content;
+        }
       } @else if map.has-key($bp, min) {
-        @media (min-width: map.get($bp, min)) { @content; }
+        @media (min-width: map.get($bp, min)) {
+          @content;
+        }
       } @else {
         @error "RESPONSIVE: $breakpoint value for '#{$size}' is of an unsupported type.";
       }
@@ -82,9 +96,9 @@
   }
 }
 
-@mixin ghost-center($child: '.ghost-center__child') {
+@mixin ghost-center($child: ".ghost-center__child") {
   &:before {
-    content: '';
+    content: "";
     display: inline-block;
     height: 100%;
     vertical-align: middle;

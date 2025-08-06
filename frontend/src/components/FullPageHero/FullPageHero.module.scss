@@ -1,13 +1,15 @@
 @use "../../scss/helpers/import" as *;
 
 .component {
-  @include centered($max-width);
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  padding-top: $standard-vertical-spacing;
-  flex-direction: row-reverse;
   @include scroll-animation($anim: fadeIn, $speed: 1000ms);
+  @include centered($max-width);
+  & {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    padding-top: $standard-vertical-spacing;
+    flex-direction: row-reverse;
+  }
 }
 
 .media {
@@ -60,12 +62,14 @@
 }
 
 .wrapper {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: calc(100%);
-  position: relative;
+  & {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: calc(100%);
+    position: relative;
+  }
   // padding: {
   //   top: $standard-vertical-spacing;
   //   bottom: $standard-vertical-spacing;
