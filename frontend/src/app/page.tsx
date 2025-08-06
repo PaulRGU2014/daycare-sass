@@ -2,7 +2,6 @@ import "../scss/global.scss";
 import { sanityFetch } from "@/sanity/client";
 import ComponentLoader from "@/components/ComponentLoader";
 import Footer from "@/components/Footer/Footer";
-import { headers } from "next/headers";
 import Header from "@/components/Header/Header";
 import type { Metadata } from "next";
 // import DonateButton from '@/utils/DonateButton/DonateButton'
@@ -10,8 +9,7 @@ import ErrorComponent from "@/utils/ErrorComponent/ErrorComponent";
 import { Analytics } from "@vercel/analytics/next";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const headersList = await headers();
-  const pathname = headersList.get("x-pathname") || "";
+  const pathname = "/";
   const query = `*[_type=="pages"&& page_url.current=="${pathname}"]{...,components[]->}`;
   const data = await sanityFetch<any[]>({
     query,
@@ -58,8 +56,7 @@ async function getDefaultData() {
 }
 
 export default async function Page() {
-  const headersList = await headers();
-  const pathname = headersList.get("x-pathname") || "";
+  const pathname = "/";
   // Retrieve the persistent language cookie.
 
   const [data, { defaultMenuData, defaultFooterData }] = await Promise.all([

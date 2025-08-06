@@ -57,15 +57,11 @@ export default defineConfig({
     visionTool({ defaultApiVersion: apiVersion }),
     presentationTool({
       previewUrl: {
-        origin: process.env.SANITY_STUDIO_PREVIEW_ORIGIN ||
-                process.env.NEXT_PUBLIC_SITE_URL ||
-                (typeof window !== 'undefined' ? window.location.origin : "https://krupaul.com"),
-        preview: "/",
-        previewMode: {
-          enable: "/api/draft-mode/enable",
-          disable: "/api/draft-mode/disable",
-        },
-      },
+        draftMode: {
+          enable: '/api/draft-mode/enable',
+          disable: '/api/draft-mode/disable',
+        }
+      }
     }),
   ],
 });

@@ -1,15 +1,19 @@
 import "../../scss/global.scss";
 import { sanityFetch } from "@/sanity/client";
 import ComponentLoader from "@/components/ComponentLoader";
-import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
-import ErrorComponent from "@/utils/ErrorComponent/ErrorComponent";
-import { headers, draftMode } from "next/headers";
+import Header from "@/components/Header/Header";
 import type { Metadata } from "next";
+import ErrorComponent from "@/utils/ErrorComponent/ErrorComponent";
+import { Analytics } from "@vercel/analytics/next";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const headersList = await headers();
-  const pathname = headersList.get("x-pathname") || "";
+type Props = {
+  params: Promise<{ slug: string[] }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const resolvedParams = await params;
+  const pathname = `/${resolvedParams.slug.join("/")}`;
   const query = `*[_type=="pages"&& page_url.current=="${pathname}"]{...,components[]->}`;
   const data = await sanityFetch<any[]>({
     query,
@@ -23,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   return {
-    title: `${data[0].page_title} | KruPaul.com`,
+    title: `${data[0].page_title} | Bizybee`,
   };
 }
 
@@ -55,9 +59,9 @@ async function getDefaultData() {
   return { defaultMenuData, defaultFooterData };
 }
 
-export default async function Page() {
-  const headersList = await headers();
-  const pathname = headersList.get("x-pathname") || "";
+export default async function Page({ params }: Props) {
+  const resolvedParams = await params;
+  const pathname = `/${resolvedParams.slug.join("/")}`;
 
   const [data, { defaultMenuData, defaultFooterData }] = await Promise.all([
     getPageData(pathname),
@@ -67,9 +71,9 @@ export default async function Page() {
   if (!data || data.length === 0) {
     return (
       <>
-        {/* <Header content={(defaultMenuData as any)[0]} /> */}
+        <Header content={(defaultMenuData as any)[0]} />
         <ErrorComponent status={404} />
-        {/* <Footer content={(defaultFooterData as any)[0]} /> */}
+        <Footer content={(defaultFooterData as any)[0]} />
       </>
     );
   }
@@ -77,9 +81,12 @@ export default async function Page() {
   return (
     <>
       {/* <Header content={(data[0].menu as any)} /> */}
+      <Analytics />
+      <Header content={(defaultMenuData as any)[0]} />
       {/* <DonateButton content={(data as any)[0]?.sideButton} /> */}
-      <ComponentLoader components={(data[0].components as any[])} />
+      <ComponentLoader components={data[0].components as any[]} />
       {/* <Footer content={(data[0].footer as any)} /> */}
+      <Footer content={(defaultFooterData as any)[0]} />
     </>
   );
 }
