@@ -7,6 +7,7 @@ interface BasicHeroProps {
 
   content: {
     title: string;
+    subtitle: string;
   }
 }
 
@@ -14,7 +15,8 @@ export default function BasicHero({content}: BasicHeroProps) {
   return(
     <InViewAnim><div className={styles.component}>
       <div className={styles.wrapper}>
-        <h5>{content.title}</h5>
+        <h2>{content.title}</h2>
+        <h5>{content.subtitle}</h5>
       </div>
     </div></InViewAnim>
   );

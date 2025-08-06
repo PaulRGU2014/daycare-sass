@@ -24,5 +24,9 @@ export const basicHero = defineType({
       name: 'title',
       type: 'string',
     }),
+    defineField({
+      name: 'subtitle',
+      type: 'string',
+    }),
   ],
 })

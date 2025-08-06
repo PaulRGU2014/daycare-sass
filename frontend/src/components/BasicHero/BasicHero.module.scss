@@ -1,12 +1,26 @@
-@use '../../scss/helpers/import' as *;
+@use "../../scss/helpers/import" as *;
 
-.component{}
-.wrapper{
-    @include centered($max-width);
-    & {
-        margin: {
-            top: $standard-vertical-spacing;
-            bottom: $standard-vertical-spacing;
-        };
+.component {
+  padding-top: 150px
+}
+
+.wrapper {
+  @include centered($max-width);
+  & {
+    margin: {
+      top: $standard-vertical-spacing;
+      bottom: $standard-vertical-spacing;
     }
+  }
+  h2 {
+    text-align: center;
+    color: $bee-dk-brown;
+    font-weight: 700;
+    margin: 0;
+  }
+  h5 {
+    text-align: center;
+    color: $bee-dk-brown;
+    margin: 0;
+  }
 }
