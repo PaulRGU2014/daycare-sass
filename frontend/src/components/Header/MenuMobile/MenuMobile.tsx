@@ -21,20 +21,26 @@ function Hamburger({ isMenuOpen, hamburgerRef, onClick, initialLoad }: { isMenuO
   );
 }
 
-interface MenuMobileProps {
+export interface MenuMobileProps {
   content: any;
+  mainMenuIndex: number;
+  setMainMenuIndex: React.Dispatch<React.SetStateAction<number>>;
+  subMenuIndex: number;
+  setSubMenuIndex: React.Dispatch<React.SetStateAction<number>>;
+  handleMenuClick: (
+    event: React.MouseEvent<Element, MouseEvent> | React.KeyboardEvent<Element>,
+    mainIndex: number,
+    subIndex: number,
+    url: string,
+    hasSubMenus: boolean
+  ) => void;
   isMenuOpen: boolean;
   setIsMenuOpen: React.Dispatch<React.SetStateAction<boolean>>;
   isMenuOpening: boolean;
-  menuRef: React.RefObject<HTMLUListElement>;
-  mainMenuIndex: number;
-  setMainMenuIndex: (index: number) => void;
-  subMenuIndex: number;
-  setSubMenuIndex: React.Dispatch<React.SetStateAction<number>>;
-  handleMenuClick: (event: React.MouseEvent, mainIndex: number, subIndex: number, url: string, hasSubMenus: boolean) => void;
   initialLoad: boolean;
   setInitialLoad: React.Dispatch<React.SetStateAction<boolean>>;
   hamburgerRef: React.RefObject<HTMLDivElement>;
+  menuRef: React.RefObject<HTMLUListElement | null>;
   handleMenuToggle: () => void;
 }
 
@@ -150,7 +156,22 @@ export default function MenuMobile({
         className={`${styles.wrapper} ${isMenuOpen ? styles.open : ""}`}
       >
         <Hamburger isMenuOpen={isMenuOpen} hamburgerRef={hamburgerRef} onClick={handleMenuToggle} initialLoad={initialLoad} />
-        <MenuContent {...{ content, isMenuOpen, setIsMenuOpen, isMenuOpening, menuRef, mainMenuIndex, setMainMenuIndex, subMenuIndex, setSubMenuIndex, handleMenuClick, initialLoad, setInitialLoad, hamburgerRef, handleMenuToggle }} />
+        <MenuContent
+          content={content}
+          isMenuOpen={isMenuOpen}
+          setIsMenuOpen={setIsMenuOpen}
+          isMenuOpening={isMenuOpening}
+          menuRef={menuRef}
+          mainMenuIndex={mainMenuIndex}
+          setMainMenuIndex={setMainMenuIndex}
+          subMenuIndex={subMenuIndex}
+          setSubMenuIndex={setSubMenuIndex}
+          handleMenuClick={handleMenuClick}
+          initialLoad={initialLoad}
+          setInitialLoad={setInitialLoad}
+          hamburgerRef={hamburgerRef}
+          handleMenuToggle={handleMenuToggle}
+        />
       </div>
     </div>
   );

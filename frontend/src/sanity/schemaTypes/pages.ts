@@ -40,7 +40,7 @@ export const pages = defineType({
               title: "Hero Components",
               of: [
                 //heroComponent
-	{ type : 'basicHero' },                
+                'basicHero',                
                 "fullPageHero",
               ],
             },

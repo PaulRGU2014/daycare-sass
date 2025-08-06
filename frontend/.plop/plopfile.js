@@ -81,7 +81,7 @@ module.exports = (plop) => {
           type: "append",
           path: "../src/sanity/schemaTypes/pages.ts",
           pattern: /\/\/heroComponent/,
-          template: "\t{ type : '{{camelCase name}}' },",
+          template: "\t'{{camelCase name}}',",
         });
       } else if (data.type === "Carousel component") {
         actions.push({
@@ -94,7 +94,7 @@ module.exports = (plop) => {
           type: "append",
           path: "../src/sanity/schemaTypes/pages.ts",
           pattern: /\/\/carouselComponent/,
-          template: "\t{ type : '{{camelCase name}}' },",
+          template: "\t'{{camelCase name}}',",
         });
       } else if (data.type === "Media component") {
         actions.push({
@@ -107,7 +107,7 @@ module.exports = (plop) => {
           type: "append",
           path: "../src/sanity/schemaTypes/pages.ts",
           pattern: /\/\/mediaComponent/,
-          template: "\t{ type : '{{camelCase name}}' },",
+          template: "\t'{{camelCase name}}',",
         });
       } else if (data.type === "Other component") {
         actions.push({
@@ -120,7 +120,7 @@ module.exports = (plop) => {
           type: "append",
           path: "../src/sanity/schemaTypes/pages.ts",
           pattern: /\/\/otherComponent/,
-          template: "\t{ type : '{{camelCase name}}' },",
+          template: "\t'{{camelCase name}}',",
         });
       }
       return actions;

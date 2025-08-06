@@ -95,7 +95,7 @@ const Header: React.FC<HeaderProps> = ({ content }) => {
   }, [controlHeader, scrollTimeout]);
 
   const menuRef = useRef<HTMLUListElement>(null);
-  const hamburgerRef = useRef<HTMLDivElement>(null);
+  const hamburgerRef = useRef<HTMLDivElement>(null) as React.RefObject<HTMLDivElement>;
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
