@@ -47,7 +47,7 @@
   @include centered($max-width);
   & { 
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     padding: 10px 0;
     gap: 20px;
@@ -102,7 +102,7 @@
     row-gap: 20px;
     padding: 0 20px;
     margin: 0;
-    max-width: 768px;
+    width: fit-content;
   }
   &_link{
     display: flex;

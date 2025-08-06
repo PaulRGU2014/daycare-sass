@@ -1,4 +1,5 @@
 //importHere
+	import BasicHero from './BasicHero/BasicHero';
 	import SubscriptionForm from './SubscriptionForm/SubscriptionForm';
 	import RichTextComp from './RichTextComp/RichTextComp';
   import ContactForm from './ContactForm/ContactForm';
@@ -22,6 +23,7 @@ function HardcodedComponent({ block_title, ...props }: { block_title: string, [k
 
 const componentMap: { [key: string]: React.ComponentType<any> } = {
   //associateHere
+	basicHero: BasicHero,
 	subscriptionForm: SubscriptionForm,
 	richTextComp: RichTextComp,
 	fullPageHero: FullPageHero,

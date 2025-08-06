@@ -25,6 +25,7 @@ export const pages = defineType({
       type: "array",
       of: [
         //associateHere
+	{ type : 'basicHero' },
         { type: "fullPageHero" },
         { type: "hardcodedBlocks" },
         { type: "richTextComp" },
@@ -38,7 +39,8 @@ export const pages = defineType({
               name: "hero",
               title: "Hero Components",
               of: [
-                //heroComponent                
+                //heroComponent
+	{ type : 'basicHero' },                
                 "fullPageHero",
               ],
             },
