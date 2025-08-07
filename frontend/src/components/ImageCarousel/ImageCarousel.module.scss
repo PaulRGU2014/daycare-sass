@@ -28,7 +28,7 @@
   aspect-ratio: 3 / 4;
   border-radius: 10px;
   overflow: hidden;
-  flex: 0 0 calc(100% / 3);
+  flex: 0 0 calc((100% - 30px) / 3);
 
   @include responsive(md) {
     width: calc((100% - 15px) / 2);
