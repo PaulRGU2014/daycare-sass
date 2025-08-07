@@ -1,4 +1,5 @@
 //importHere
+	import ImageCarousel from './ImageCarousel/ImageCarousel';
 	import BasicHero from './BasicHero/BasicHero';
 	import SubscriptionForm from './SubscriptionForm/SubscriptionForm';
 	import RichTextComp from './RichTextComp/RichTextComp';
@@ -23,6 +24,7 @@ function HardcodedComponent({ block_title, ...props }: { block_title: string, [k
 
 const componentMap: { [key: string]: React.ComponentType<any> } = {
   //associateHere
+	imageCarousel: ImageCarousel,
 	basicHero: BasicHero,
 	subscriptionForm: SubscriptionForm,
 	richTextComp: RichTextComp,

@@ -1,6 +1,7 @@
 
 import { type SchemaTypeDefinition } from 'sanity'
 //importHere
+	import { imageCarousel } from '../../components/ImageCarousel/imageCarousel.schema';
 	import { basicHero } from '../../components/BasicHero/basicHero.schema';
 	import { richTextComp } from '../../components/RichTextComp/richTextComp.schema';
 	import { fullPageHero } from '../../components/FullPageHero/fullPageHero.schema';
@@ -13,6 +14,7 @@ import {hardcodedBlocks} from './hardcodedBlocks'
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
     //associateHere
+imageCarousel,
 basicHero,
 richTextComp,
 fullPageHero,

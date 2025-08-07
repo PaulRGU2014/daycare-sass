@@ -30,6 +30,7 @@
     "@vimeo/player": "^2.29.2",
     "axios": "^1.11.0",
     "chart.js": "^4.5.0",
+    "embla-carousel-react": "^8.6.0",
     "formidable": "^3.5.4",
     "graphql": "^16.11.0",
     "graphql-request": "^7.2.0",

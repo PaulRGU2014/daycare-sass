@@ -25,6 +25,7 @@ export const pages = defineType({
       type: "array",
       of: [
         //associateHere
+	{ type : 'imageCarousel' },
 	{ type : 'basicHero' },
         { type: "fullPageHero" },
         { type: "hardcodedBlocks" },
@@ -49,6 +50,7 @@ export const pages = defineType({
               title: "Carousel Components",
               of: [
                 //carouselComponent
+	'imageCarousel',
               ],
             },
             {
