@@ -18,12 +18,13 @@
 .slides {
     display: flex;
     gap: 15px;
-    height: 400px;
+    height: auto;
 }
 
 .slide {
     position: relative;
     width: calc((100% - 30px) / 3);
+    aspect-ratio: 3 / 4;
     border-radius: 10px;
     overflow: hidden;
 }
