@@ -8,6 +8,7 @@ interface ImageCarouselProps {
 }
 
 export default function ImageCarousel({content}: ImageCarouselProps) {
+  console.log('ImageCarousel content:', content);
   return(
     <InViewAnim><div className={styles.component}>
       <div className={styles.wrapper}>
