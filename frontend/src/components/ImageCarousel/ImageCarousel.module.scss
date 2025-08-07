@@ -10,3 +10,20 @@
         };
     }
 }
+
+.carousel {
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    gap: 15px;
+    height: 400px;
+}
+
+.slide {
+    position: relative;
+    width: calc((100% - 30px) / 3);
+    border-radius: 10px;
+    overflow: hidden;
+}
