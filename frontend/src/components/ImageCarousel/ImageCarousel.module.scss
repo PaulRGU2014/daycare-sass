@@ -3,7 +3,7 @@
 .component {
 }
 .wrapper {
-  @include centered($max-width);
+  @include centered(768px);
   @include scroll-animation($anim: fromTop, $speed: 1000ms, $delay: 250ms);
   & {
     margin: {
@@ -69,7 +69,7 @@
 .staticSlide {
   position: relative;
   width: calc((100% - 30px) / 3);
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 2;
   border-radius: 10px;
   overflow: hidden;
   min-width: 0;

@@ -2,15 +2,15 @@
 @import "normalize.css";
 
 html {
-  font-family: var(--font-lato), sans-serif;
+  // font-family: var(--font-lato), sans-serif;
 }
 
 body {
   background: linear-gradient(
     to right,
-    rgba($bee-brown, 1),
-    rgba($bee-brown, 0.3),
-    rgba($bee-brown, 1)
+    rgba(#ebcc8f, 1),
+    rgba(#fbe8b8, 1),
+    rgba(#ebcc8f, 1)
   );
   .content-area {
     display: flex;
@@ -22,10 +22,10 @@ body {
 }
 
 h1 {
-  font-family: var(--font-lato), sans-serif;
+  // font-family: var(--font-lato), sans-serif;
   font-size: 96px;
   margin: 0 0 20px 0;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 150%;
   word-break: break-word;
   hyphens: auto;
@@ -41,10 +41,10 @@ h1 {
 }
 
 h2 {
-  font-family: var(--font-lato), sans-serif;
+  // font-family: var(--font-lato), sans-serif;
   font-size: 72px;
   margin: 0 0 20px 0;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 150%;
   word-break: break-word;
   hyphens: auto;
@@ -60,7 +60,7 @@ h2 {
 }
 
 h3 {
-  font-family: var(--font-lato), sans-serif;
+  // font-family: var(--font-lato), sans-serif;
   font-size: 54px;
   line-height: 150%;
   margin: 0 0 20px 0;
@@ -78,11 +78,11 @@ h3 {
 }
 
 h4 {
-  font-family: var(--font-lato), sans-serif;
+  // font-family: var(--font-lato), sans-serif;
   font-size: 40px;
   line-height: 150%;
   margin: 0 0 20px 0;
-  font-weight: 400;
+  font-weight: 700;
   word-break: break-word;
   @include responsive(lg) {
     font-size: 36px;
@@ -97,8 +97,8 @@ h4 {
 }
 
 h5 {
-  font-family: var(--font-lato), sans-serif;
-  font-weight: 400;
+  // font-family: var(--font-lato), sans-serif;
+  font-weight: 700;
   font-size: 32px;
   line-height: 150%;
   margin: 0 0 20px 0;
@@ -115,12 +115,12 @@ h5 {
 }
 
 h6 {
-  font-family: var(--font-lato), sans-serif;
+  // font-family: var(--font-lato), sans-serif;
   font-size: 24px;
   line-height: 150%;
   margin: 0 0 20px 0;
   word-break: break-word;
-  font-weight: 400;
+  font-weight: 700;
   @include responsive(md) {
     font-size: 22px;
     margin: 0 0 15px 0;
@@ -132,7 +132,7 @@ h6 {
 }
 
 a {
-  font-family: var(--font-lato), sans-serif;
+  // font-family: var(--font-lato), sans-serif;
   text-decoration: none;
   font-size: 18px;
   line-height: 1.5;
@@ -147,14 +147,14 @@ a {
 }
 
 ul {
-  font-family: var(--font-lato), sans-serif;
+  // font-family: var(--font-lato), sans-serif;
   margin: 0 0 20px 0;
   padding: 0 0 0 30px;
 }
 
 li,
 div {
-  font-family: var(--font-lato), sans-serif;
+  // font-family: var(--font-lato), sans-serif;
   margin: 0;
   font-size: 18px;
   line-height: 1.5;
@@ -166,7 +166,7 @@ div {
 }
 
 p {
-  font-family: var(--font-lato), sans-serif;
+  // font-family: var(--font-lato), sans-serif;
   font-size: 18px;
   line-height: 1.5;
   margin: 0 0 20px 0;
@@ -177,7 +177,7 @@ p {
 }
 
 button {
-  font-family: var(--font-lato), sans-serif;
+  // font-family: var(--font-lato), sans-serif;
   font-size: 18px;
   line-height: 1.5;
   margin: 0 0 20px 0;

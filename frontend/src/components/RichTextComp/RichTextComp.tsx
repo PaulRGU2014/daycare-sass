@@ -13,7 +13,7 @@ export default function RichTextComp({content}: RichTextCompProps) {
       <div className={`${styles.component} ${content.theme === 'dark' ? styles.dark : ""} ${styles[content.text_align]} ${content.isFullHeight===true ? styles.fullHeight : ""}`}>
         <div className={styles.wrapper}>
           { !!content.maxWidth ? 
-            <div style={{maxWidth : `${content.maxWidth}px`, margin : '0 auto 0 0'}}>
+            <div style={{maxWidth : `${content.maxWidth}px`, margin : '0 auto'}}>
               <RichTextUtil  html={content.content} className={`${styles.richtext}`}/>
             </div>
             :
