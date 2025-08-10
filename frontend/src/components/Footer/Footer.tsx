@@ -19,7 +19,6 @@ export default function Footer({
   return (
     <InViewAnim>
       <footer className={styles.component} aria-label="Footer">
-        test
         <div className={styles.wrapper}>
           <div className={styles.inner}>
             <nav aria-label="Footer Links">
@@ -63,10 +62,9 @@ export default function Footer({
             <p tabIndex={0}>© {currentYear} Bizybee All rights reserved.</p>
           </div>
         </div>
-        <div className={styles.bottom}>
-          <Icon icon_name="grass" />
-        </div>
       </footer>
+      <div className={styles.bottom}>
+      </div>      
     </InViewAnim>
   );
 }

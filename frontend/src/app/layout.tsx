@@ -6,6 +6,8 @@ import { Comic_Neue } from "next/font/google";
 import { VisualEditing } from "next-sanity";
 import { draftMode } from "next/headers";
 import { DisableDraftMode } from "@/components/DisableDraftMode/DisableDraftMode";
+import { Icon } from '@/utils/IconLibrary/IconLibrary';
+import GlassLand from "@/utils/GlassLand/GlassLand";
 
 const comicNeue = Comic_Neue({
   weight: ["300", "400", "700"],
@@ -35,6 +37,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
             <DisableDraftMode />
           </>
         )}
+        <GlassLand />
       </body>
       <GoogleAnalytics gaId="G-V414GTG53H" />
     </html>
