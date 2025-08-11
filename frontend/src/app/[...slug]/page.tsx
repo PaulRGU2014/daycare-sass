@@ -6,6 +6,7 @@ import Header from "@/components/Header/Header";
 import type { Metadata } from "next";
 import ErrorComponent from "@/utils/ErrorComponent/ErrorComponent";
 import { Analytics } from "@vercel/analytics/next";
+import GlassLand from "@/utils/GlassLand/GlassLand";
 
 type Props = {
   params: Promise<{ slug: string[] }>;
@@ -87,6 +88,7 @@ export default async function Page({ params }: Props) {
       <ComponentLoader components={data[0].components as any[]} />
       {/* <Footer content={(data[0].footer as any)} /> */}
       <Footer content={(defaultFooterData as any)[0]} />
+      <GlassLand />
     </>
   );
 }
