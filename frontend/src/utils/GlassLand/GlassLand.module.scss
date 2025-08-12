@@ -10,7 +10,8 @@
   bottom: 0;
   left: 0;
   z-index: 1000;
-  height: 200px;
+  height: 15vh;
+  margin-top: -7vh;
   transform: translateY(100%);
   animation: FadeInUp 1s $ease-out-quint forwards 1s;
 

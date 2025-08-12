@@ -1,8 +1,6 @@
 @use "../../scss/helpers/import" as *;
 
 .component {
-  @include scroll-animation($anim: fadeIn, $speed: 1000ms);
-  @include centered($max-width);
   & {
     position: relative;
     overflow: hidden;
@@ -15,7 +13,7 @@
 .media {
   position: relative;
   width: 100%;
-  max-width: 600px;
+  max-width: 768px;
   aspect-ratio: 16/9;
   z-index: -1;
   display: flex;
