@@ -6,9 +6,8 @@
  * You can learn more about the next-sanity package here:
  * https://github.com/sanity-io/next-sanity
  */
-
-import { NextStudio } from 'next-sanity/studio'
 import config from '../../../../sanity.config'
+import { StudioWrapper } from './StudioWrapper'
 
 export const dynamic = 'force-static'
 
@@ -21,5 +20,5 @@ export async function generateMetadata() {
 }
 
 export default function StudioPage() {
-  return <NextStudio config={config} />
+  return <StudioWrapper config={config} />
 }
