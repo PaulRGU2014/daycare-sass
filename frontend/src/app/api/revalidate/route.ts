@@ -24,8 +24,8 @@ export async function POST(req: NextRequest) {
       return new Response('Bad request', { status: 400 });
     }
 
-    // Invalidate the cache for the specific document type
-    revalidateTag(body._type);
+    // Invalidate the cache for the specific document type (Next 16 requires a cache profile)
+    revalidateTag(body._type, 'max');
 
     return NextResponse.json({ revalidated: true, now: Date.now(), type: body._type });
   } catch (err: any) {
