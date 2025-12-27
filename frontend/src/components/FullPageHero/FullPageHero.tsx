@@ -133,10 +133,10 @@ function ServerVideoPlayer({ videoId }: { videoId: string }) {
     <div
       className={styles.reactPlayer}
       style={{
-        backgroundImage: `url(${thumbnailUrl})`,
-        backgroundRepeat: "no-repeat",
-        backgroundPosition: "center",
-        backgroundSize: "cover",
+        // backgroundImage: `url(${thumbnailUrl})`,
+        // backgroundRepeat: "no-repeat",
+        // backgroundPosition: "center",
+        // backgroundSize: "cover",
         // position: "relative",
       }}
       aria-label="Video Player"

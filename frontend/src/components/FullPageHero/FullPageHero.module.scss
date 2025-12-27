@@ -19,15 +19,30 @@
   display: flex;
   justify-content: center;
   overflow: hidden;
-  border-radius: 15px;
-  border: 5px solid $bee-dk-brown;
+  // border-radius: 15px;
+  // border: 5px solid $bee-dk-brown;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("./assets/painted-frame.svg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 2;
+  }
+  
   iframe {
     display: block;
-    width: 100%;
-    height: 100%;
+    top: 4px;
+    left: 5px;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
     object-fit: cover;
     border: none;
     position: absolute;
+    z-index: 1;
   }
   img {
     // width: 177.78vh;
@@ -43,10 +58,10 @@
 
 .reactPlayer {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  top: 0px;
+  left: 0px;
+  width: calc(100% - 5px);
+  height: calc(100% - 0px);
 }
 
 .iframeHidden {

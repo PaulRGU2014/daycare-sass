@@ -33,7 +33,8 @@ const nextConfig = {
               "img-src 'self' data: https:; " +
               "font-src 'self' https://fonts.gstatic.com data:; " +
               "connect-src 'self' https://*.sanity.io https://*.vercel.app https://www.google-analytics.com; " +
-              "frame-src 'none'; " +
+              // Allow embedding common video providers (and self) for localhost previews
+              "frame-src 'self' https://player.vimeo.com https://www.youtube.com https://www.youtube-nocookie.com; " +
               "object-src 'none'; " +
               "base-uri 'self'; " +
               "form-action 'self'; " +
