@@ -27,50 +27,57 @@ export default defineConfig({
   // Add and edit the content schema in the './sanity/schemaTypes' folder
   icon: Logo_BW,
   schema,
-  plugins: [
-    structureTool({
-      structure: (S) =>
-        S.list()
-          .title("Main")
-          .items([
-            S.listItem()
-              .title("Menu")
-              .child(S.document().schemaType("header").documentId("header")),
-            S.listItem()
-              .title("Pages")
-              .child(
-                S.documentTypeList("pages")
-                  .title("Pages")
-                  .child((documentId) =>
-                    S.document()
-                      .documentId(documentId)
-                      .schemaType("pages")
-                      .views([S.view.form()])
-                  )
-              ),
-            S.listItem()
-              .title("Footer")
-              .child(S.document().schemaType("footer").documentId("footer")),
-          ]),
-    }),
-    dashboardTool(dashboardConfig),
-    // Vision is for querying with GROQ from inside the Studio
-    // https://www.sanity.io/docs/the-vision-plugin
-    visionTool({ defaultApiVersion: apiVersion }),
-    media(),
-    codeInput(),
-    presentationTool({
-      previewUrl: {
-        origin:
-          process.env.SANITY_STUDIO_PREVIEW_ORIGIN ||
-          process.env.NEXT_PUBLIC_SITE_URL ||
-          (typeof window !== "undefined" ? window.location.origin : undefined),
-        preview: "/",
-        previewMode: {
-          enable: "/api/draft-mode/enable",
-          disable: "/api/draft-mode/disable",
-        },
-      }
-    }),
-  ],
+  plugins: ((isProd) => {
+    const base = [
+      structureTool({
+        structure: (S) =>
+          S.list()
+            .title("Main")
+            .items([
+              S.listItem()
+                .title("Menu")
+                .child(S.document().schemaType("header").documentId("header")),
+              S.listItem()
+                .title("Pages")
+                .child(
+                  S.documentTypeList("pages")
+                    .title("Pages")
+                    .child((documentId) =>
+                      S.document()
+                        .documentId(documentId)
+                        .schemaType("pages")
+                        .views([S.view.form()])
+                    )
+                ),
+              S.listItem()
+                .title("Footer")
+                .child(S.document().schemaType("footer").documentId("footer")),
+            ]),
+      }),
+      dashboardTool(dashboardConfig),
+      visionTool({ defaultApiVersion: apiVersion }),
+      media(),
+      codeInput(),
+    ];
+
+    if (isProd) {
+      base.push(
+        presentationTool({
+          previewUrl: {
+            origin:
+              process.env.SANITY_STUDIO_PREVIEW_ORIGIN ||
+              process.env.NEXT_PUBLIC_SITE_URL ||
+              (typeof window !== "undefined" ? window.location.origin : undefined),
+            preview: "/",
+            previewMode: {
+              enable: "/api/draft-mode/enable",
+              disable: "/api/draft-mode/disable",
+            },
+          },
+        })
+      );
+    }
+
+    return base;
+  })(process.env.NODE_ENV === "production"),
 });

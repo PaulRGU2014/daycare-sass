@@ -19,22 +19,25 @@ const nextConfig = {
 
   // Add security headers (Content-Security-Policy)
   async headers() {
+    const isDev = process.env.NODE_ENV !== "production";
+    const devExtra = isDev
+      ? " http://localhost:3000 https://localhost:3000 ws://localhost:3000"
+      : "";
+
     return [
       {
-        // Apply to all routes — change the source pattern if you want to limit this
         source: "/(.*)",
         headers: [
           {
             key: "Content-Security-Policy",
             value:
               "default-src 'self'; " +
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com; " +
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com https://cdn.vercel-insights.com https://core.sanity-cdn.com; " +
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
               "img-src 'self' data: https:; " +
               "font-src 'self' https://fonts.gstatic.com data:; " +
-              "connect-src 'self' https://*.sanity.io https://*.vercel.app https://www.google-analytics.com; " +
-              // Allow embedding common video providers (and self) for localhost previews
-              "frame-src 'self' https://player.vimeo.com https://www.youtube.com https://www.youtube-nocookie.com; " +
+              "connect-src 'self' https://*.sanity.io https://*.api.sanity.io https://*.sanity.dev https://*.sanity.build https://core.sanity-cdn.com wss://*.sanity.io wss://*.api.sanity.io wss://*.sanity.dev wss://*.sanity.build https://*.vercel.app https://va.vercel-scripts.com https://www.google-analytics.com https://raw.githubusercontent.com" + devExtra + "; " +
+              "frame-src 'self' http://localhost:3000 https://localhost:3000 https://player.vimeo.com https://www.youtube.com https://www.youtube-nocookie.com; " +
               "object-src 'none'; " +
               "base-uri 'self'; " +
               "form-action 'self'; " +
