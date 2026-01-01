@@ -9,6 +9,8 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { presentationTool } from "sanity/presentation";
 import { dashboardTool } from "@sanity/dashboard";
+import { media } from "sanity-plugin-media";
+import { codeInput } from "@sanity/code-input";
 import { Logo_BW } from "./public/Logo_BW";
 
 // Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
@@ -55,12 +57,19 @@ export default defineConfig({
     // Vision is for querying with GROQ from inside the Studio
     // https://www.sanity.io/docs/the-vision-plugin
     visionTool({ defaultApiVersion: apiVersion }),
+    media(),
+    codeInput(),
     presentationTool({
       previewUrl: {
-        draftMode: {
-          enable: '/api/draft-mode/enable',
-          disable: '/api/draft-mode/disable',
-        }
+        origin:
+          process.env.SANITY_STUDIO_PREVIEW_ORIGIN ||
+          process.env.NEXT_PUBLIC_SITE_URL ||
+          (typeof window !== "undefined" ? window.location.origin : undefined),
+        preview: "/",
+        previewMode: {
+          enable: "/api/draft-mode/enable",
+          disable: "/api/draft-mode/disable",
+        },
       }
     }),
   ],

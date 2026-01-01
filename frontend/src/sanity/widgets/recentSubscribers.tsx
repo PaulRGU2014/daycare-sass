@@ -1,5 +1,6 @@
 import React, {useEffect, useState} from 'react'
 import {client} from '../lib/client' // Adjusted import path
+import { safeLocaleString } from '../lib/subscribers'
 import {Card, Stack, Text} from '@sanity/ui'
 
 interface Subscriber {
@@ -25,7 +26,7 @@ function RecentSubscribers() {
         <Stack space={2} style={{ maxHeight: '400px', overflowY: 'auto' }}>
           {subs.length > 0 ? (
             subs.map((s) => (
-              <Text key={s._id}>{s.email} — {new Date(s.createdAt).toLocaleString()}</Text>
+              <Text key={s._id}>{s.email} — {safeLocaleString(s.createdAt)}</Text>
             ))
           ) : (
             <Text>No subscribers yet.</Text>

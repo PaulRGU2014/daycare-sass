@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react'
 import {Line} from 'react-chartjs-2'
 import {client} from '../lib/client'
+import { formatDateKeyYYYYMMDD } from '../lib/subscribers'
 import {Card, Text, Stack} from '@sanity/ui'
 import {
   Chart as ChartJS,
@@ -46,7 +47,7 @@ function SubscriberChart() {
     client.fetch<SubscriptionData[]>(`*[_type == "subscriptionForm"] | order(createdAt asc){createdAt}`)
       .then((items) => {
         const countsByDay = items.reduce((acc, {createdAt}) => {
-          const date = new Date(createdAt).toLocaleDateString();
+          const date = formatDateKeyYYYYMMDD(createdAt);
           acc[date] = (acc[date] || 0) + 1;
           return acc;
         }, {} as Record<string, number>);

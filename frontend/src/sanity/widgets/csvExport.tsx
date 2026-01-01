@@ -1,5 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react'
 import {client} from '../lib/client'
+import { safeDateISO, validateEmail, escapeCsvField } from '../lib/subscribers'
 import {Card, Stack, Button, Text, Spinner} from '@sanity/ui'
 
 interface Subscriber {
@@ -35,7 +36,8 @@ function CsvExport() {
     const uniqueSubscribers = new Map<string, Subscriber>()
     
     subscribers.forEach(subscriber => {
-      const email = subscriber.email.toLowerCase()
+      const email = validateEmail(subscriber.email)
+      if (!email) return // skip invalid/missing emails
       if (!uniqueSubscribers.has(email)) {
         uniqueSubscribers.set(email, subscriber)
       }
@@ -51,10 +53,11 @@ function CsvExport() {
     
     subscribers.forEach(subscriber => {
       const row = [
-        `"${subscriber.email}"`,
-        `"${new Date(subscriber.createdAt).toISOString()}"`,
-        `"${subscriber.source || ''}"`,
-        `"${subscriber.tags ? subscriber.tags.join('; ') : ''}"`
+        // Prefer validated email for export but fallback to raw if somehow missing
+        escapeCsvField(validateEmail(subscriber.email) ?? subscriber.email ?? ''),
+        escapeCsvField(safeDateISO(subscriber.createdAt)),
+        escapeCsvField(subscriber.source || ''),
+        escapeCsvField(subscriber.tags ? subscriber.tags.join('; ') : '')
       ]
       csvRows.push(row.join(','))
     })

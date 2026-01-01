@@ -14,7 +14,11 @@ export const client = createClient({
   useCdn: false, // Set to false when using drafts perspective
   token: token || undefined, // Use token only if available
   stega: {
-    enabled: process.env.NODE_ENV === "development",
+    enabled:
+      process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" ||
+      process.env.NODE_ENV === "development" ||
+      // Allow stega in production when a read token is present so Visual Editing works
+      !!process.env.SANITY_API_READ_TOKEN,
     studioUrl: process.env.NEXT_PUBLIC_SANITY_STUDIO_URL || "/admin",
   },
 });
