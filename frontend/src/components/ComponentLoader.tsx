@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 //importHere
+	import CircleImageCtAs from './CircleImageCtAs/CircleImageCtAs';
   import ImageCarousel from './ImageCarousel/ImageCarousel';
   import BasicHero from './BasicHero/BasicHero';
   import SubscriptionForm from './SubscriptionForm/SubscriptionForm';
@@ -25,6 +26,7 @@ function HardcodedComponent({ block_title, ...props }: { block_title: string, [k
 
 const componentMap: { [key: string]: ComponentType<any> } = {
   //associateHere
+	circleImageCtAs: CircleImageCtAs,
 	imageCarousel: ImageCarousel,
 	basicHero: BasicHero,
 	subscriptionForm: SubscriptionForm,

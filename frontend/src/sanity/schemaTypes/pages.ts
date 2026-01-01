@@ -25,6 +25,7 @@ export const pages = defineType({
       type: "array",
       of: [
         //associateHere
+	{ type : 'circleImageCtAs' },
 	{ type : 'imageCarousel' },
 	{ type : 'basicHero' },
         { type: "fullPageHero" },
@@ -58,6 +59,7 @@ export const pages = defineType({
               title: "Media Components",
               of: [
                 //mediaComponent
+	'circleImageCtAs',
               ],
             },
             {
