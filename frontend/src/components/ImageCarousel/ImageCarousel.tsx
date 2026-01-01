@@ -16,8 +16,8 @@ export default function ImageCarousel({ content }: ImageCarouselProps) {
   const [windowWidth, setWindowWidth] = useState<number>(0);
   const [isCarouselActive, setIsCarouselActive] = useState<boolean>(false);
 
-  // Get images array
-  const images = content?.Images || [];
+  // Get images array and memoize to avoid recreating on each render
+  const images = useMemo(() => content?.Images ?? [], [content]);
   const imageCount = images.length;
 
   // Create duplicated slides for smooth looping when carousel is active

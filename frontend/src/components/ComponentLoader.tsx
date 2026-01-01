@@ -1,10 +1,11 @@
+import type { ComponentType } from 'react';
 //importHere
-	import ImageCarousel from './ImageCarousel/ImageCarousel';
-	import BasicHero from './BasicHero/BasicHero';
-	import SubscriptionForm from './SubscriptionForm/SubscriptionForm';
-	import RichTextComp from './RichTextComp/RichTextComp';
+  import ImageCarousel from './ImageCarousel/ImageCarousel';
+  import BasicHero from './BasicHero/BasicHero';
+  import SubscriptionForm from './SubscriptionForm/SubscriptionForm';
+  import RichTextComp from './RichTextComp/RichTextComp';
   import ContactForm from './ContactForm/ContactForm';
-	import FullPageHero from './FullPageHero/FullPageHero';
+  import FullPageHero from './FullPageHero/FullPageHero';
 import Footer from "./Footer/Footer";
 
 const hardcodedComponents = {
@@ -22,7 +23,7 @@ function HardcodedComponent({ block_title, ...props }: { block_title: string, [k
   return <Component {...props} />
 }
 
-const componentMap: { [key: string]: React.ComponentType<any> } = {
+const componentMap: { [key: string]: ComponentType<any> } = {
   //associateHere
 	imageCarousel: ImageCarousel,
 	basicHero: BasicHero,
