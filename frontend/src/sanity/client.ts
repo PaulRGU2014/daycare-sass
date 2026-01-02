@@ -43,6 +43,9 @@ export async function sanityFetch<QueryResponse>({
   if (isDraftMode) {
     // Do not cache in Draft Mode
     dynamicRevalidate = 0;
+  } else if (process.env.NODE_ENV === "development") {
+    // Disable caching locally so freshly published Sanity content shows up immediately
+    dynamicRevalidate = 0;
   } else if (tags.length) {
     // Cache indefinitely if tags supplied, purge with revalidateTag()
     dynamicRevalidate = false;
