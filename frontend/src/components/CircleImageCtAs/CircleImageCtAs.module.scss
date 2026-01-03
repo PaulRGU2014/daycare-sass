@@ -1,12 +1,64 @@
-@use '../../scss/helpers/import' as *;
+@use "../../scss/helpers/import" as *;
 
-.component{}
-.wrapper{
-    @include centered($max-width);
-    & {
-        margin: {
-            top: $standard-vertical-spacing;
-            bottom: $standard-vertical-spacing;
-        };
+.component {
+  @include centered($max-width, 30px, center, 120px);
+  & {
+    margin: {
+      top: $standard-vertical-spacing;
+      bottom: $standard-vertical-spacing;
     }
+  }
+}
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: calc((100% - 60px) / 3);
+  margin-top: 80px;
+  &:nth-of-type(3n-1) {
+    margin-top: 0;
+    margin-bottom: -80px;
+  }
+  h5 {
+    margin: 0;
+  }
+}
+
+.image {
+  position: relative;
+  width: 81%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  object-fit: cover;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.image_mask {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 370 / 303;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(./assets/nest.svg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 5;
+  }
 }

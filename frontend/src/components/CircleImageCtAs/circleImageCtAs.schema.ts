@@ -46,6 +46,12 @@ export const circleImageCtAs = defineType({
               type: 'string',
             },
             {
+              name: 'desc',
+              title: 'Description',
+              type: 'text',
+              rows: 3,
+            },
+            {
               name: 'link',
               title: 'Link',
               type: 'url',

@@ -22,7 +22,7 @@
 }
 
 .wrapper {
-  @include centered($max-width);
+    @include centered($max-width, 30px, center, 120px);
   & {
     height: 100%;
     margin: {

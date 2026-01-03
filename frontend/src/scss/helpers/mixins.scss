@@ -9,16 +9,44 @@
   }
 }
 
-@mixin centered($width, $padding: 30px) {
+@mixin centered($width, $padding: 30px, $align: center, $offset: 0) {
   & {
     width: 100%;
     max-width: $width;
-    margin: 0 auto;
+
+    @if $align == right {
+      margin-left: auto;
+      margin-right: $offset;
+    } @else if $align == left {
+      margin-left: $offset;
+      margin-right: auto;
+    } @else if $align == center {
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+
+      @if $offset != 0 {
+        left: $offset;
+      }
+    } @else {
+      @error "centered(): $align must be 'left', 'center', or 'right'.";
+    }
   }
+
   @media (max-width: calc(#{$width} + #{$padding} * 2)) {
     width: calc(100% - #{$padding} * 2);
-    margin-left: $padding;
-    margin-right: $padding;
+    left: 0;
+
+    @if $align == right {
+      margin-left: auto;
+      margin-right: calc(#{$padding} + #{$offset});
+    } @else if $align == left {
+      margin-left: calc(#{$padding} + #{$offset});
+      margin-right: auto;
+    } @else {
+      margin-left: $padding;
+      margin-right: $padding;
+    }
   }
 }
 

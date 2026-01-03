@@ -20,7 +20,7 @@
 }
 
 .inner {
-  @include centered($max-width);
+  @include centered($max-width, 30px, center, 120px);
   @include scroll-animation($anim: fromTop, $speed: 1000ms, $delay: 250ms);
   & {
     display: flex;
