@@ -1,7 +1,7 @@
 @use "../../scss/helpers/import" as *;
 
 .component {
-    @include centered($max-width, 30px, center, 120px);
+  @include centered($max-width, 30px, center, 120px);
   & {
     margin: {
       top: $standard-vertical-spacing;
@@ -12,7 +12,6 @@
 
 .wrapper {
   @include scroll-animation($anim: fromTop, $speed: 1000ms, $delay: 250ms);
-
   & {
     border: 4px solid $bee-brown;
     background-color: $bee-lt-yellow;
@@ -61,7 +60,7 @@
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-dk-color 0.2s ease;
+    transition: background-dk-color 0.2s $ease-out-quint;
 
     &:hover:not(:disabled) {
       background-color: $bee-dk-green;

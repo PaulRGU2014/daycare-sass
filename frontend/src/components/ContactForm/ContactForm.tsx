@@ -3,47 +3,114 @@
 import React, { useState, useCallback } from "react";
 import styles from "./ContactForm.module.scss";
 import InViewAnim from "../../utils/InViewAnim/InViewAnim";
-import { GoogleReCaptchaProvider, GoogleReCaptcha } from "react-google-recaptcha-v3";
+import {
+  GoogleReCaptchaProvider,
+  GoogleReCaptcha,
+} from "react-google-recaptcha-v3";
 
-export default function ContactForm() {
+interface ContactFormContent {
+  title?: string;
+  intro?: string;
+  formAction?: string;
+  ctaLabel?: string;
+  successMessage?: string;
+  errorMessage?: string;
+  namePlaceholder?: string;
+  emailPlaceholder?: string;
+  phonePlaceholder?: string;
+  messagePlaceholder?: string;
+}
+
+interface ContactFormProps {
+  content?: ContactFormContent;
+  block_title?: string;
+}
+
+export default function ContactForm({ content }: ContactFormProps) {
   const [recaptchaValid, setRecaptchaValid] = useState(false);
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [statusMessage, setStatusMessage] = useState("");
+
+  const formAction = content?.formAction?.trim() || "https://formspree.io/f/xnqlwbzy";
 
   const handleRecaptchaVerify = useCallback((token: string) => {
     if (token) {
       setRecaptchaValid(true);
-      console.log("reCAPTCHA verified successfully:", token);
+      setRecaptchaToken(token);
     } else {
       setRecaptchaValid(false);
-      console.log("reCAPTCHA verification failed");
+      setRecaptchaToken(null);
     }
   }, []);
 
-  const onSubmit = async (e: React.FormEvent) => {
-    if (!recaptchaValid) {
-      e.preventDefault();
-      console.log("reCAPTCHA not verified");
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (!recaptchaValid || !recaptchaToken) {
+      setStatus("error");
+      setStatusMessage("Please verify reCAPTCHA before submitting.");
       return;
     }
-    console.log("Form submitted successfully");
+
+    setStatus("loading");
+    setStatusMessage("");
+
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("email", email);
+    formData.append("phone", phone);
+    formData.append("message", message);
+    formData.append("g-recaptcha-response", recaptchaToken);
+
+    try {
+      const response = await fetch(formAction, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error("Form submission failed");
+      }
+
+      setStatus("success");
+      setStatusMessage(
+        content?.successMessage || "Thanks for reaching out. We will get back to you shortly."
+      );
+      setName("");
+      setEmail("");
+      setPhone("");
+      setMessage("");
+      setRecaptchaValid(false);
+      setRecaptchaToken(null);
+    } catch (err) {
+      setStatus("error");
+      setStatusMessage(content?.errorMessage || "Something went wrong. Please try again.");
+    }
   };
 
   return (
     <InViewAnim>
-      <GoogleReCaptchaProvider reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}>
+      <GoogleReCaptchaProvider
+        reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
+      >
         <div className={styles.component}>
           <div className={styles.wrapper}>
             <div className={styles.inner}>
               <section className={styles.form_wrapper}>
-                <h3 className={styles.title}>Your Information</h3>
+                <h3 className={styles.title}>{content?.title || "Contact Us"}</h3>
+                {content?.intro && <p className={styles.intro}>{content.intro}</p>}
                 <form
                   className={styles.form}
                   onSubmit={onSubmit}
                   method="POST"
-                  action="https://formspree.io/f/xnqlwbzy"
+                  action={formAction}
+                  noValidate
                 >
                   <div className={styles.info}>
                     <div className={styles.info_wrapper}>
@@ -51,9 +118,11 @@ export default function ContactForm() {
                         type="text"
                         name="name"
                         id="name"
-                        placeholder="Enter your name here"
+                        placeholder={content?.namePlaceholder || "Enter your name here"}
                         value={name}
                         onChange={(e) => setName(e.target.value)}
+                        autoComplete="name"
+                        required
                       />
                       <label htmlFor="name">Name</label>
                     </div>
@@ -62,9 +131,11 @@ export default function ContactForm() {
                         type="email"
                         name="email"
                         id="email"
-                        placeholder="Enter your email here"
+                        placeholder={content?.emailPlaceholder || "Enter your email here"}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
+                        autoComplete="email"
+                        required
                       />
                       <label htmlFor="email">Email</label>
                     </div>
@@ -73,9 +144,10 @@ export default function ContactForm() {
                         type="tel"
                         name="phone"
                         id="phone"
-                        placeholder="Enter phone number here"
+                        placeholder={content?.phonePlaceholder || "Enter phone number here"}
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
+                        autoComplete="tel"
                       />
                       <label htmlFor="phone">Phone</label>
                     </div>
@@ -84,21 +156,34 @@ export default function ContactForm() {
                     <textarea
                       name="message"
                       id="message"
-                      placeholder="Enter your message here"
+                      placeholder={content?.messagePlaceholder || "Enter your message here"}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       onInput={(e) => {
                         const target = e.target as HTMLTextAreaElement;
                         target.style.height = "auto";
-                        target.style.height = target.scrollHeight + "px";
+                        target.style.height = `${target.scrollHeight}px`;
                       }}
+                      required
                     />
-                    <label htmlFor="message">A little information about your project</label>
+                    <label htmlFor="message">A little information about your children</label>
                   </div>
                   <div className={styles.recapcha}>
                     <GoogleReCaptcha onVerify={handleRecaptchaVerify} />
-                    <button type="submit" disabled={!recaptchaValid}>Get in Touch</button>
+                    <button type="submit" disabled={status === "loading" || !recaptchaValid}>
+                      {status === "loading"
+                        ? "Sending..."
+                        : content?.ctaLabel || "Get in Touch"}
+                    </button>
                   </div>
+                  {status !== "idle" && statusMessage && (
+                    <p
+                      className={`${styles.status} ${status === "success" ? styles.success : styles.error}`}
+                      aria-live="polite"
+                    >
+                      {statusMessage}
+                    </p>
+                  )}
                 </form>
               </section>
             </div>
