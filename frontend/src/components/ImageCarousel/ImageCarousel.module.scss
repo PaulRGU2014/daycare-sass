@@ -3,7 +3,7 @@
 .component {
 }
 .wrapper {
-    @include centered(768px, 30px, center, 120px);
+  @include centered($max-width, 30px, center, 120px);
   @include scroll-animation($anim: fromTop, $speed: 1000ms, $delay: 250ms);
   & {
     margin: {
@@ -11,6 +11,12 @@
       bottom: $standard-vertical-spacing;
     }
   }
+}
+
+.inner {
+  width: 100%;
+  max-width: 768px;
+  margin: 0 auto;
 }
 
 .carousel {
@@ -35,7 +41,6 @@
   flex: 0 0 calc((100% - 30px) / 3);
   min-width: 0;
   filter: sepia(0.6) saturate(1.5) hue-rotate(0deg) brightness(0.8);
-  
 
   @include responsive(md) {
     width: calc((100% - 15px) / 2);

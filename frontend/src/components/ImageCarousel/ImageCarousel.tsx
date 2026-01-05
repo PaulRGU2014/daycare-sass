@@ -85,41 +85,43 @@ export default function ImageCarousel({ content }: ImageCarouselProps) {
     <InViewAnim>
       <div className={styles.component}>
         <div className={styles.wrapper}>
-          {isCarouselActive ? (
-            // Render as carousel with duplicated slides
-            <div className={styles.carousel} ref={emblaRef}>
-              <div className={styles.slides}>
-                {slidesToRender.map((image: any, index: number) => {
-                  // Generate unique keys for duplicated slides
-                  // Use modulo to get original image index, then add cycle info
-                  const originalIndex = index % imageCount;
-                  const cycleNumber = Math.floor(index / imageCount);
-                  const uniqueKey = `slide-${originalIndex}-cycle-${cycleNumber}`;
+          <div className={styles.inner}>
+            {isCarouselActive ? (
+              // Render as carousel with duplicated slides
+              <div className={styles.carousel} ref={emblaRef}>
+                <div className={styles.slides}>
+                  {slidesToRender.map((image: any, index: number) => {
+                    // Generate unique keys for duplicated slides
+                    // Use modulo to get original image index, then add cycle info
+                    const originalIndex = index % imageCount;
+                    const cycleNumber = Math.floor(index / imageCount);
+                    const uniqueKey = `slide-${originalIndex}-cycle-${cycleNumber}`;
 
-                  return (
-                    <Image
-                      key={uniqueKey}
-                      className={styles.slide}
-                      src={image?.asset?._ref}
-                      alt={image?.alt || "Image"}
-                    />
-                  );
-                })}
+                    return (
+                      <Image
+                        key={uniqueKey}
+                        className={styles.slide}
+                        src={image?.asset?._ref}
+                        alt={image?.alt || "Image"}
+                      />
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ) : (
-            // Render as static images (original images only)
-            <div className={styles.staticGrid}>
-              {images.map((image: any, index: number) => (
-                <Image
-                  key={`static-${index}`}
-                  className={styles.staticSlide}
-                  src={image?.asset?._ref}
-                  alt={image?.alt || "Image"}
-                />
-              ))}
-            </div>
-          )}
+            ) : (
+              // Render as static images (original images only)
+              <div className={styles.staticGrid}>
+                {images.map((image: any, index: number) => (
+                  <Image
+                    key={`static-${index}`}
+                    className={styles.staticSlide}
+                    src={image?.asset?._ref}
+                    alt={image?.alt || "Image"}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </InViewAnim>
