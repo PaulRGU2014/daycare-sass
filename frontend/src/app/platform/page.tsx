@@ -29,7 +29,7 @@ const websiteFeatures = [
 
 export default function PlatformPage() {
   return (
-    <div className={styles.platform}>
+    <div className={styles.platform} lang="en">
       <a className={styles.skipLink} href="#main">Skip to content</a>
       <header className={styles.header}>
         <Link className={styles.brand} href="/platform" aria-label="Daycare website platform home">

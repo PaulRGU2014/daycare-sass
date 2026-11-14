@@ -19,7 +19,7 @@ export const client = createClient({
       process.env.NODE_ENV === "development" ||
       // Allow stega in production when a read token is present so Visual Editing works
       !!process.env.SANITY_API_READ_TOKEN,
-    studioUrl: process.env.NEXT_PUBLIC_SANITY_STUDIO_URL || "/admin",
+    studioUrl: process.env.NEXT_PUBLIC_SANITY_STUDIO_URL,
   },
 });
 

@@ -2,7 +2,7 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Website builder
 
-In Sanity Studio (`/admin`), edit **Website settings** to choose one of ten
+In the standalone Sanity Studio (`../cms`), edit **Website settings** to choose one of ten
 public website color palettes. Publish the settings to apply them; the website
 uses the original Honey palette when no setting exists. Published changes can
 take up to 60 seconds to appear outside draft mode. The themes apply to shared
@@ -24,6 +24,21 @@ revoked or rotated even after it has been removed from the current code.
 
 Run the focused website-builder tests with `node --experimental-strip-types --test tests/website-builder.test.cjs`
 after installing dependencies.
+
+## English and Spanish
+
+Visitors can choose English or Spanish on school pages. The choice is stored
+in a one-year, HTTP-only cookie and defaults to English. Page, menu and footer
+content comes from the matching Sanity translation; each independently falls
+back to English when Spanish has not been published. Existing documents without
+a language are treated as English. Translations are authored by editors, not
+automatically generated. The pre-launch `/platform` page remains English.
+
+The Studio is a separate application; see [../cms/README.md](../cms/README.md).
+Set `NEXT_PUBLIC_SANITY_STUDIO_URL` to its absolute URL for visual editing.
+Deploy using the repository as the build context: both applications use
+`shared/themes.ts`. Removing the old `/admin` route means its old URL must be
+updated in bookmarks, preview settings and integrations.
 
 ## Platform landing page
 

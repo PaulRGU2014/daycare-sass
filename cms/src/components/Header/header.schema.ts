@@ -5,6 +5,7 @@ export const header = defineType({
   title: 'Menus',
   type: 'document',
   fields: [
+    defineField({ name: 'language', type: 'string', readOnly: true, hidden: true, initialValue: 'en' }),
     defineField({
       name: 'menu_name',
       title: 'Menu Version',

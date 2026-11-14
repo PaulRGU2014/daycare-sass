@@ -1,0 +1,35 @@
+{
+  "name": "daycare-cms",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sanity/client": "^7.8.2",
+    "@sanity/code-input": "^7.0.2",
+    "@sanity/dashboard": "^5.0.0",
+    "@sanity/document-internationalization": "^6.3.0",
+    "@sanity/language-filter": "^5.0.24",
+    "@sanity/locale-es-es": "^1.2.39",
+    "@sanity/ui": "^3.0.5",
+    "@sanity/vision": "^5.0.0",
+    "chart.js": "^4.5.0",
+    "react": "^19.2.0",
+    "react-chartjs-2": "^5.3.0",
+    "react-dom": "^19.2.0",
+    "sanity": "^5.0.1",
+    "sanity-plugin-internationalized-array": "^5.3.10",
+    "sanity-plugin-media": "^4.0.0",
+    "styled-components": "^6.1.19"
+  },
+  "devDependencies": {
+    "@types/node": "^24.2.0",
+    "@types/react": "^19.1.9",
+    "@types/react-dom": "^19.1.7",
+    "typescript": "^5.9.2"
+  }
+}

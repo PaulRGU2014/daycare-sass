@@ -1,9 +1,3 @@
-"use client";
-
-/**
- * This configuration is used to for the Sanity Studio that’s mounted on the `/app/backend/[[...tool]]/page.tsx` route
- */
-
 import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
@@ -12,23 +6,37 @@ import { dashboardTool } from "@sanity/dashboard";
 import { media } from "sanity-plugin-media";
 import { codeInput } from "@sanity/code-input";
 import { Logo_BW } from "./public/Logo_BW";
+import { esESLocale } from "@sanity/locale-es-es";
+import { documentInternationalization } from "@sanity/document-internationalization";
 
 // Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
 import { apiVersion, dataset, projectId } from "./src/sanity/env";
 import { schema } from "./src/sanity/schemaTypes";
-import { structure } from "./src/sanity/structure";
 import { dashboardConfig } from "./src/sanity/dashboardConfig";
 
+const previewOrigin = process.env.SANITY_STUDIO_PREVIEW_ORIGIN;
+if (process.env.NODE_ENV === "production" && !previewOrigin) {
+  throw new Error("SANITY_STUDIO_PREVIEW_ORIGIN must be set to the frontend URL");
+}
+
 export default defineConfig({
-  basePath: "/admin",
+  basePath: "/",
   projectId,
   dataset,
   title: "Bizybee Admin Panel",
   // Add and edit the content schema in the './sanity/schemaTypes' folder
   icon: Logo_BW,
   schema,
-  plugins: ((isProd) => {
+  plugins: (() => {
     const base = [
+      esESLocale(),
+      documentInternationalization({
+        supportedLanguages: [
+          { id: "en", title: "English" },
+          { id: "es", title: "Español" },
+        ],
+        schemaTypes: ["pages", "header", "footer"],
+      }),
       structureTool({
         structure: (S) =>
           S.list()
@@ -63,14 +71,11 @@ export default defineConfig({
       codeInput(),
     ];
 
-    if (isProd) {
+    if (previewOrigin) {
       base.push(
         presentationTool({
           previewUrl: {
-            origin:
-              process.env.SANITY_STUDIO_PREVIEW_ORIGIN ||
-              process.env.NEXT_PUBLIC_SITE_URL ||
-              (typeof window !== "undefined" ? window.location.origin : undefined),
+            origin: previewOrigin,
             preview: "/",
             previewMode: {
               enable: "/api/draft-mode/enable",
@@ -82,5 +87,5 @@ export default defineConfig({
     }
 
     return base;
-  })(process.env.NODE_ENV === "production"),
+  })(),
 });

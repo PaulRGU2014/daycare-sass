@@ -3,6 +3,8 @@ import { stegaClean } from "@sanity/client/stega";
 import { sanityFetch } from "@/sanity/client";
 import { resolveTheme } from "@/site/themes";
 import "./SiteShell.scss";
+import LanguageSwitcher from "@/components/LanguageSwitcher/LanguageSwitcher";
+import { getCurrentLanguage } from "@/site/serverLanguage";
 
 type ThemeStyles = CSSProperties & {
   "--site-background": string;
@@ -25,5 +27,6 @@ export default async function SiteShell({ children }: { children: ReactNode }) {
     "--site-text": theme.text,
   };
 
-  return <div className="site-shell" style={style}>{children}</div>;
+  const language = await getCurrentLanguage();
+  return <div className="site-shell" style={style}><LanguageSwitcher language={language} />{children}</div>;
 }

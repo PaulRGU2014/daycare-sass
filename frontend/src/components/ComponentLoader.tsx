@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import type { Language } from '@/site/language';
 //importHere
 	import CircleImageCtAs from './CircleImageCtAs/CircleImageCtAs';
   import ImageCarousel from './ImageCarousel/ImageCarousel';
@@ -36,7 +37,7 @@ const componentMap: { [key: string]: ComponentType<any> } = {
   hardcodedBlocks: HardcodedComponent, // Add HardcodedComponent to the componentMap
 };
 
-export default function ComponentLoader({ components }: { components: any }) {
+export default function ComponentLoader({ components, language = "en" }: { components: any, language?: Language }) {
 
   if (!components) {
     return null;
@@ -56,6 +57,7 @@ export default function ComponentLoader({ components }: { components: any }) {
               key={component._key || component._id || `${component._type}-${index}`}
               block_title={component.block_title}
               {...component}
+              language={language}
             />
           );
         }

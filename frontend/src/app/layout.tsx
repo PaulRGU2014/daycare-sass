@@ -3,6 +3,7 @@ import { VisualEditing } from "next-sanity/visual-editing";
 import { draftMode } from "next/headers";
 import { DisableDraftMode } from "@/components/DisableDraftMode/DisableDraftMode";
 import SchoolTracking from "@/components/SchoolTracking/SchoolTracking";
+import { getCurrentLanguage } from "@/site/serverLanguage";
 
 
 const comicNeue = Comic_Neue({
@@ -17,14 +18,15 @@ type RootLayoutProps = {
 };
 
 export default async function RootLayout({ children }: RootLayoutProps) {
+  const language = await getCurrentLanguage();
   return (
-    <html lang="en" suppressHydrationWarning={true} className={comicNeue.className}>
+    <html lang={language} suppressHydrationWarning={true} className={comicNeue.className}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </head>
       <body suppressHydrationWarning={true}>
           {children}
-        <SchoolTracking />
+        <SchoolTracking language={language} />
         {(await draftMode()).isEnabled && (
           <>
             <VisualEditing />
