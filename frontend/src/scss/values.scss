@@ -16,15 +16,12 @@ $lt-black: #737373;
 $black: #000000;
 $white: #ffffff;
 $bee-brown:#e7c890;
-$bee-dk-brown: #573d08;
-$bee-lt-yellow: #faeccb;
+$bee-dk-brown: var(--site-text, #573d08);
+$bee-lt-yellow: var(--site-surface, #faeccb);
 $bee-green: #A3C653;
 $bee-dk-green: #64880f;
 $bee-lt-green: #e9d8a3;
-$bee-honey: #FCAE1E;
-
-
-$bee-honey: #F4A300;
+$bee-honey: var(--site-accent, #f4a300);
 $honey: #FFD993;
 $bee-black: #333333;
 
