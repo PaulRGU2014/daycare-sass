@@ -35,6 +35,9 @@ export default defineConfig({
             .title("Main")
             .items([
               S.listItem()
+                .title("Website settings")
+                .child(S.document().schemaType("siteSettings").documentId("siteSettings")),
+              S.listItem()
                 .title("Menu")
                 .child(S.document().schemaType("header").documentId("header")),
               S.listItem()

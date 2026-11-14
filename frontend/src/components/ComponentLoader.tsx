@@ -49,15 +49,11 @@ export default function ComponentLoader({ components }: { components: any }) {
         if (!Component) {
           return <div key={index}>Component not found</div>;
         }
-        const componentContent = components.find(
-          (d: any) => d._type === component._type && d._id === component._id
-        ); // Match data with component by type
-
         // Check if the component is a hardcoded component
         if (component._type === "hardcodedBlocks") {
           return (
             <HardcodedComponent
-              key={index}
+              key={component._key || component._id || `${component._type}-${index}`}
               block_title={component.block_title}
               {...component}
             />
@@ -66,9 +62,9 @@ export default function ComponentLoader({ components }: { components: any }) {
 
         return (
           <Component
-            key={component._id || `${component._type}-${index}`}
+            key={component._key || component._id || `${component._type}-${index}`}
             {...component}
-            content={componentContent}
+            content={component}
           />
         );
       })}

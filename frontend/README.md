@@ -1,5 +1,30 @@
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+## Website builder
+
+In Sanity Studio (`/admin`), edit **Website settings** to choose one of ten
+public website color palettes. Publish the settings to apply them; the website
+uses the original Honey palette when no setting exists. Published changes can
+take up to 60 seconds to appear outside draft mode. The themes apply to shared
+background, accent, surface and text colors; existing branded artwork and
+other component-specific colors are not yet themed.
+
+Pages contain an ordered list of reusable components. The same component type
+can be added more than once with different content.
+
+This is still a single-school site using one Sanity dataset. It does not yet
+provide tenant isolation, school accounts, portals, payments, feature selection,
+custom domains, or separate admin themes. Do not use it to store private child
+or parent records.
+
+The subscriber reset script is destructive and requires the Sanity project,
+dataset, and write token to be supplied through environment variables. Never
+commit tokens to the repository. Any previously committed token must be
+revoked or rotated even after it has been removed from the current code.
+
+Run the focused website-builder tests with `node --experimental-strip-types --test tests/website-builder.test.cjs`
+after installing dependencies.
+
 ## Getting Started
 
 First, run the development server:

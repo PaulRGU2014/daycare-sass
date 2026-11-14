@@ -1,0 +1,10 @@
+.site-shell {
+  isolation: isolate;
+  min-height: 100vh;
+  background: linear-gradient(
+    to right,
+    var(--site-background-edge),
+    var(--site-background),
+    var(--site-background-edge)
+  );
+}

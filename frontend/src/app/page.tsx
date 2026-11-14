@@ -8,12 +8,14 @@ import type { Metadata } from "next";
 import ErrorComponent from "@/utils/ErrorComponent/ErrorComponent";
 import { Analytics } from "@vercel/analytics/next";
 import GlassLand from "@/utils/GlassLand/GlassLand";
+import SiteShell from "@/components/SiteShell/SiteShell";
 
 export async function generateMetadata(): Promise<Metadata> {
   const pathname = "/";
-  const query = `*[_type=="pages"&& page_url.current=="${pathname}"]{...,components[]->}`;
+  const query = `*[_type=="pages"&& page_url.current==$pathname]{...,components[]->}`;
   const data = await sanityFetch<any[]>({
     query,
+    params: { pathname },
     tags: ["pages"],
   });
 
@@ -29,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function getPageData(pathname: string) {
-  const query = `*[_type=="pages"&& page_url.current=="${pathname}"]{
+  const query = `*[_type=="pages"&& page_url.current==$pathname]{
     ...,
     components[],
     footer->,
@@ -37,6 +39,7 @@ async function getPageData(pathname: string) {
   }`;
   const data = await sanityFetch<any[]>({
     query,
+    params: { pathname },
     tags: ["pages"],
   });
   return data;
@@ -67,16 +70,16 @@ export default async function Page() {
 
   if (!data || data.length === 0) {
     return (
-      <>
+      <SiteShell>
         <Header content={(defaultMenuData as any)[0]} />
         <ErrorComponent status={404} />
         <Footer content={(defaultFooterData as any)[0]} />
-      </>
+      </SiteShell>
     );
   }
 
   return (
-    <>
+    <SiteShell>
       {/* <Header content={(data[0].menu as any)} /> */}
       <Analytics />
       <Header content={(defaultMenuData as any)[0]} />
@@ -85,6 +88,6 @@ export default async function Page() {
       {/* <Footer content={(data[0].footer as any)} /> */}
       <Footer content={(defaultFooterData as any)[0]} />
       <GlassLand />
-    </>
+    </SiteShell>
   );
 }

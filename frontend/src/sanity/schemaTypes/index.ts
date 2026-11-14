@@ -10,6 +10,7 @@ import {pages} from './pages'
 import {footer} from '../../components/Footer/footer.schema'
 import {header} from '../../components/Header/header.schema'
 import {hardcodedBlocks} from './hardcodedBlocks'
+import {siteSettings} from './siteSettings'
 
 
 export const schema: { types: SchemaTypeDefinition[] } = {
@@ -21,6 +22,7 @@ basicHero,
 richTextComp,
 fullPageHero,
     hardcodedBlocks,
+     siteSettings,
      footer, 
      header, 
      pages, 

@@ -11,7 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "new": "cd ./.plop && plop",
-    "reset-subscribers": "NEXT_PUBLIC_SANITY_PROJECT_ID=evrabhn6 NEXT_PUBLIC_SANITY_DATASET=production SANITY_API_WRITE_TOKEN=sk4S0f07gWQt13woiW3A2xWLIzhogGhoXwSVzbGHaM4YE23ja5IbMdeRel64P5yJFJ0Jrsf7tKy59Soem7cVGD6c5Rb8xIJVQgpcie7awGwqzHPO4eMHeGgerkJWVsDDGAp0GVHcPOK5256sbhEFysMdyV7np5w0GvKgGQCjoZVxCOdojPeH node scripts/reset-subscribers.js"
+    "reset-subscribers": "node scripts/reset-subscribers.js"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
