@@ -1,12 +1,8 @@
-import { GoogleAnalytics } from "@next/third-parties/google";
-import CookieBanner from "./../utils/CookieBanner/CookieBanner";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Analytics } from "@vercel/analytics/next";
 import { Comic_Neue } from "next/font/google";
 import { VisualEditing } from "next-sanity/visual-editing";
 import { draftMode } from "next/headers";
 import { DisableDraftMode } from "@/components/DisableDraftMode/DisableDraftMode";
-import { Icon } from '@/utils/IconLibrary/IconLibrary';
+import SchoolTracking from "@/components/SchoolTracking/SchoolTracking";
 
 
 const comicNeue = Comic_Neue({
@@ -28,9 +24,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
       </head>
       <body suppressHydrationWarning={true}>
           {children}
-        <CookieBanner />
-        {/* <SpeedInsights /> */}
-        <Analytics />
+        <SchoolTracking />
         {(await draftMode()).isEnabled && (
           <>
             <VisualEditing />
@@ -39,7 +33,6 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         )}
 
       </body>
-      <GoogleAnalytics gaId="G-V414GTG53H" />
     </html>
   )
 }

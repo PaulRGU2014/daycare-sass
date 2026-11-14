@@ -25,6 +25,15 @@ revoked or rotated even after it has been removed from the current code.
 Run the focused website-builder tests with `node --experimental-strip-types --test tests/website-builder.test.cjs`
 after installing dependencies.
 
+## Platform landing page
+
+`/platform` is a pre-launch concept for the SaaS marketing site. It is
+deliberately marked `noindex` and does not offer signup, collect leads, or take
+payments. The name is provisional. The planned features are not available
+yet, and pricing and terms must be finalized before advertising an offer.
+The existing school's analytics and cookie banner are not included on this
+route. The landing page does not change the existing single-school CMS.
+
 ## Getting Started
 
 First, run the development server:
