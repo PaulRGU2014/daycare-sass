@@ -3,6 +3,7 @@
 import React, { useState, useCallback } from "react";
 import styles from "./ContactForm.module.scss";
 import InViewAnim from "../../utils/InViewAnim/InViewAnim";
+import type { Language } from "@/site/language";
 import {
   GoogleReCaptchaProvider,
   GoogleReCaptcha,
@@ -24,9 +25,11 @@ interface ContactFormContent {
 interface ContactFormProps {
   content?: ContactFormContent;
   block_title?: string;
+  language?: Language;
 }
 
-export default function ContactForm({ content }: ContactFormProps) {
+export default function ContactForm({ content, language = "en" }: ContactFormProps) {
+  const es = language === "es";
   const [recaptchaValid, setRecaptchaValid] = useState(false);
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const [name, setName] = useState("");
@@ -53,7 +56,7 @@ export default function ContactForm({ content }: ContactFormProps) {
 
     if (!recaptchaValid || !recaptchaToken) {
       setStatus("error");
-      setStatusMessage("Please verify reCAPTCHA before submitting.");
+      setStatusMessage(es ? "Verifica reCAPTCHA antes de enviar." : "Please verify reCAPTCHA before submitting.");
       return;
     }
 
@@ -80,7 +83,7 @@ export default function ContactForm({ content }: ContactFormProps) {
 
       setStatus("success");
       setStatusMessage(
-        content?.successMessage || "Thanks for reaching out. We will get back to you shortly."
+        content?.successMessage || (es ? "Gracias por contactarnos. Te responderemos pronto." : "Thanks for reaching out. We will get back to you shortly.")
       );
       setName("");
       setEmail("");
@@ -90,7 +93,7 @@ export default function ContactForm({ content }: ContactFormProps) {
       setRecaptchaToken(null);
     } catch (err) {
       setStatus("error");
-      setStatusMessage(content?.errorMessage || "Something went wrong. Please try again.");
+      setStatusMessage(content?.errorMessage || (es ? "Algo salió mal. Inténtalo de nuevo." : "Something went wrong. Please try again."));
     }
   };
 
@@ -103,7 +106,7 @@ export default function ContactForm({ content }: ContactFormProps) {
           <div className={styles.wrapper}>
             <div className={styles.inner}>
               <section className={styles.form_wrapper}>
-                <h3 className={styles.title}>{content?.title || "Contact Us"}</h3>
+                <h3 className={styles.title}>{content?.title || (es ? "Contáctanos" : "Contact Us")}</h3>
                 {content?.intro && <p className={styles.intro}>{content.intro}</p>}
                 <form
                   className={styles.form}
@@ -118,45 +121,45 @@ export default function ContactForm({ content }: ContactFormProps) {
                         type="text"
                         name="name"
                         id="name"
-                        placeholder={content?.namePlaceholder || "Enter your name here"}
+                        placeholder={content?.namePlaceholder || (es ? "Escribe tu nombre" : "Enter your name here")}
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         autoComplete="name"
                         required
                       />
-                      <label htmlFor="name">Name</label>
+                      <label htmlFor="name">{es ? "Nombre" : "Name"}</label>
                     </div>
                     <div className={styles.info_wrapper}>
                       <input
                         type="email"
                         name="email"
                         id="email"
-                        placeholder={content?.emailPlaceholder || "Enter your email here"}
+                        placeholder={content?.emailPlaceholder || (es ? "Escribe tu correo electrónico" : "Enter your email here")}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         autoComplete="email"
                         required
                       />
-                      <label htmlFor="email">Email</label>
+                      <label htmlFor="email">{es ? "Correo electrónico" : "Email"}</label>
                     </div>
                     <div className={styles.info_wrapper}>
                       <input
                         type="tel"
                         name="phone"
                         id="phone"
-                        placeholder={content?.phonePlaceholder || "Enter phone number here"}
+                        placeholder={content?.phonePlaceholder || (es ? "Escribe tu teléfono" : "Enter phone number here")}
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         autoComplete="tel"
                       />
-                      <label htmlFor="phone">Phone</label>
+                      <label htmlFor="phone">{es ? "Teléfono" : "Phone"}</label>
                     </div>
                   </div>
                   <div className={styles.project}>
                     <textarea
                       name="message"
                       id="message"
-                      placeholder={content?.messagePlaceholder || "Enter your message here"}
+                      placeholder={content?.messagePlaceholder || (es ? "Escribe tu mensaje" : "Enter your message here")}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       onInput={(e) => {
@@ -166,14 +169,14 @@ export default function ContactForm({ content }: ContactFormProps) {
                       }}
                       required
                     />
-                    <label htmlFor="message">A little information about your children</label>
+                    <label htmlFor="message">{es ? "Información sobre tus hijos" : "A little information about your children"}</label>
                   </div>
                   <div className={styles.recapcha}>
                     <GoogleReCaptcha onVerify={handleRecaptchaVerify} />
                     <button type="submit" disabled={status === "loading" || !recaptchaValid}>
                       {status === "loading"
-                        ? "Sending..."
-                        : content?.ctaLabel || "Get in Touch"}
+                        ? (es ? "Enviando..." : "Sending...")
+                        : content?.ctaLabel || (es ? "Contactar" : "Get in Touch")}
                     </button>
                   </div>
                   {status !== "idle" && statusMessage && (

@@ -1,5 +1,5 @@
 import { defineField, defineType } from "sanity";
-import { themes } from "../../site/themes";
+import { themes } from "../../../../shared/themes";
 
 export const siteSettings = defineType({
   name: "siteSettings",

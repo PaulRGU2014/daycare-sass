@@ -33,11 +33,11 @@ test("school tracking stays off platform routes and remains on for school routes
       "@/utils/CookieBanner/CookieBanner": { __esModule: true, default: marker },
     },
   );
-  assert.equal(SchoolTracking(), null);
+  assert.equal(SchoolTracking({}), null);
   pathname = "/platform/example";
-  assert.equal(SchoolTracking(), null);
+  assert.equal(SchoolTracking({}), null);
   pathname = "/programs";
-  assert.equal(renderToStaticMarkup(SchoolTracking()), "<span>tracker</span>".repeat(3));
+  assert.equal(renderToStaticMarkup(SchoolTracking({})), "<span>tracker</span>".repeat(3));
 });
 
 test("the pre-launch landing page is not indexed or presented as a live signup", () => {

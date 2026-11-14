@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import styles from './CookieBanner.module.scss';
+import type { Language } from '@/site/language';
 
-const CookieBanner = () => {
+const CookieBanner = ({ language = "en" }: { language?: Language }) => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -29,10 +30,10 @@ const CookieBanner = () => {
 
   return (
     <div className={styles.cookieBanner}>
-      <p>We use cookies to improve your experience on our site. By using our site, you consent to cookies.</p>
+      <p>{language === "es" ? "Usamos cookies para mejorar tu experiencia en nuestro sitio." : "We use cookies to improve your experience on our site. By using our site, you consent to cookies."}</p>
       <div className={styles.buttons}>
-        <button onClick={handleAccept}>Accept</button>
-        <button onClick={handleDeny}>Deny</button>
+        <button onClick={handleAccept}>{language === "es" ? "Aceptar" : "Accept"}</button>
+        <button onClick={handleDeny}>{language === "es" ? "Rechazar" : "Deny"}</button>
       </div>
     </div>
   );

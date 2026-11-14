@@ -3,6 +3,7 @@
 import { useState, useCallback } from "react";
 import styles from "./SubscriptionForm.module.scss";
 import InViewAnim from "./../../utils/InViewAnim/InViewAnim";
+import type { Language } from "@/site/language";
 import {
   GoogleReCaptchaProvider,
   GoogleReCaptcha,
@@ -10,9 +11,11 @@ import {
 
 interface SubscriptionFormProps {
   content?: any; // Replace 'any' with the appropriate type
+  language?: Language;
 }
 
-export default function SubscriptionForm({ content }: SubscriptionFormProps) {
+export default function SubscriptionForm({ content, language = "en" }: SubscriptionFormProps) {
+  const es = language === "es";
   const [recaptchaValid, setRecaptchaValid] = useState(false);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<
@@ -23,7 +26,6 @@ export default function SubscriptionForm({ content }: SubscriptionFormProps) {
   const handleRecaptchaVerify = useCallback((token: string) => {
     if (token) {
       setRecaptchaValid(true);
-      console.log("reCAPTCHA verified successfully:", token);
     } else {
       setRecaptchaValid(false);
       console.log("reCAPTCHA verification failed");
@@ -48,23 +50,23 @@ export default function SubscriptionForm({ content }: SubscriptionFormProps) {
 
       if (response.ok) {
         setStatus("success");
-        setMessage(data.message || "Successfully subscribed!");
+        setMessage(es ? "¡Suscripción realizada!" : (data.message || "Successfully subscribed!"));
         setEmail("");
       } else {
         // Check if it's a duplicate subscription
         if (data.alreadySubscribed) {
           setStatus("already-subscribed");
           setMessage(
-            data.error || "This email is already subscribed to our newsletter."
+            es ? "Este correo ya está suscrito." : (data.error || "This email is already subscribed to our newsletter.")
           );
         } else {
           setStatus("error");
-          setMessage(data.error || "Something went wrong. Please try again.");
+          setMessage(es ? "Algo salió mal. Inténtalo de nuevo." : (data.error || "Something went wrong. Please try again."));
         }
       }
     } catch (error) {
       setStatus("error");
-      setMessage("Network error. Please try again.");
+      setMessage(es ? "Error de conexión. Inténtalo de nuevo." : "Network error. Please try again.");
     }
     if (!recaptchaValid) {
       e.preventDefault();
@@ -81,21 +83,21 @@ export default function SubscriptionForm({ content }: SubscriptionFormProps) {
       >
         <div className={styles.component}>
           <div className={styles.wrapper}>
-            <h3>Follow Us</h3>
+            <h3>{es ? "Síguenos" : "Follow Us"}</h3>
             <p>
-              Subscribe to our newsletter to get the latest updates and offers.
+              {es ? "Suscríbete para recibir noticias y novedades." : "Subscribe to our newsletter to get the latest updates and offers."}
             </p>
             <form onSubmit={handleSubmit}>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email address"
+                placeholder={es ? "Escribe tu correo electrónico" : "Enter your email address"}
                 required
                 disabled={status === "loading"}
               />
               <button type="submit" disabled={status === "loading" || !email}>
-                {status === "loading" ? "Subscribing..." : "Subscribe"}
+                {status === "loading" ? (es ? "Suscribiendo..." : "Subscribing...") : (es ? "Suscribirse" : "Subscribe")}
               </button>
             </form>
             {message && (
@@ -112,7 +114,7 @@ export default function SubscriptionForm({ content }: SubscriptionFormProps) {
               </p>
             )}
             <p className={styles.note}>
-              We respect your privacy. Unsubscribe at any time.
+              {es ? "Respetamos tu privacidad. Puedes cancelar la suscripción en cualquier momento." : "We respect your privacy. Unsubscribe at any time."}
             </p>
           </div>
         </div>

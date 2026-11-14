@@ -5,6 +5,7 @@ export const footer = defineType({
   title: 'Footer',
   type: 'document',
   fields: [
+    defineField({ name: 'language', type: 'string', readOnly: true, hidden: true, initialValue: 'en' }),
     defineField({
       name: 'footer_title',
       type: 'string',

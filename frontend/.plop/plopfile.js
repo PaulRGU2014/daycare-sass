@@ -23,25 +23,25 @@ module.exports = (plop) => {
       const actions = [
         {
           type: "add",
-          path: "../src/components/{{pascalCase name}}/{{camelCase name}}.schema.ts",
+          path: "../../cms/src/components/{{pascalCase name}}/{{camelCase name}}.schema.ts",
           templateFile: "./sanityfield.hbs",
         },
         {
           type: "append",
-          path: "../src/sanity/schemaTypes/index.ts",
+          path: "../../cms/src/sanity/schemaTypes/index.ts",
           pattern: /\/\/importHere/,
           template:
             "\timport { {{camelCase name}} } from '../../components/{{pascalCase name}}/{{camelCase name}}.schema';",
         },
         {
           type: "append",
-          path: "../src/sanity/schemaTypes/index.ts",
+          path: "../../cms/src/sanity/schemaTypes/index.ts",
           pattern: /\/\/associateHere/,
           template: "{{camelCase name}},",
         },
         {
           type: "append",
-          path: "../src/sanity/schemaTypes/pages.ts",
+          path: "../../cms/src/sanity/schemaTypes/pages.ts",
           pattern: /\/\/associateHere/,
           template: "\t{ type : '{{camelCase name}}' },",
         },
@@ -73,52 +73,28 @@ module.exports = (plop) => {
       if (data.type === "Hero component") {
         actions.push({
           type: "append",
-          path: "../sanity.config.ts",
-          pattern: /\/\/addHere/,
-          template: '\tS.documentTypeListItem("{{camelCase name}}"),',
-        });
-        actions.push({
-          type: "append",
-          path: "../src/sanity/schemaTypes/pages.ts",
+          path: "../../cms/src/sanity/schemaTypes/pages.ts",
           pattern: /\/\/heroComponent/,
           template: "\t'{{camelCase name}}',",
         });
       } else if (data.type === "Carousel component") {
         actions.push({
           type: "append",
-          path: "../sanity.config.ts",
-          pattern: /\/\/associateHere/,
-          template: '\tS.documentTypeListItem("{{camelCase name}}"),',
-        });
-        actions.push({
-          type: "append",
-          path: "../src/sanity/schemaTypes/pages.ts",
+          path: "../../cms/src/sanity/schemaTypes/pages.ts",
           pattern: /\/\/carouselComponent/,
           template: "\t'{{camelCase name}}',",
         });
       } else if (data.type === "Media component") {
         actions.push({
           type: "append",
-          path: "../sanity.config.ts",
-          pattern: /\/\/assignHere/,
-          template: '\tS.documentTypeListItem("{{camelCase name}}"),',
-        });
-        actions.push({
-          type: "append",
-          path: "../src/sanity/schemaTypes/pages.ts",
+          path: "../../cms/src/sanity/schemaTypes/pages.ts",
           pattern: /\/\/mediaComponent/,
           template: "\t'{{camelCase name}}',",
         });
       } else if (data.type === "Other component") {
         actions.push({
           type: "append",
-          path: "../sanity.config.ts",
-          pattern: /\/\/appendHere/,
-          template: '\tS.documentTypeListItem("{{camelCase name}}"),',
-        });
-        actions.push({
-          type: "append",
-          path: "../src/sanity/schemaTypes/pages.ts",
+          path: "../../cms/src/sanity/schemaTypes/pages.ts",
           pattern: /\/\/otherComponent/,
           template: "\t'{{camelCase name}}',",
         });

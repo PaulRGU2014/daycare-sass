@@ -6,7 +6,7 @@ const React = require("react");
 const { renderToStaticMarkup } = require("react-dom/server");
 const ts = require("typescript");
 
-const { resolveTheme } = require("../src/site/themes.ts");
+const { resolveTheme } = require("../../shared/themes.ts");
 
 test("resolves a selected theme and falls back for missing or unknown values", () => {
   assert.equal(resolveTheme("ocean").value, "ocean");
