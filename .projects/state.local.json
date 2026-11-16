@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "project": {
+    "catalog": "prod",
+    "merchantId": "acct_1UbwjvD5csmnd0J6",
+    "merchantDisplayName": null,
+    "projectId": "project_61VlKlPSXqask0D6J16VlKhIS2SQmVJ5sdqqHgE3cGtM",
+    "projectName": "daycare-sass",
+    "initializedAt": "2026-11-15T06:20:51.794Z"
+  },
+  "providers": {},
+  "resources": {}
+}

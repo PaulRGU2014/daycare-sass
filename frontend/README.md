@@ -40,6 +40,19 @@ Deploy using the repository as the build context: both applications use
 `shared/themes.ts`. Removing the old `/admin` route means its old URL must be
 updated in bookmarks, preview settings and integrations.
 
+## Supabase development setup
+
+The planned multi-organization SaaS will use a separate Supabase project.
+Copy `.env.example` to `.env.local` if you have not already done so, and set
+`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the
+project's Connect dialog. Use the publishable key, not a secret or `service_role`
+key. Never put privileged credentials in `NEXT_PUBLIC_` variables or commit
+`.env.local`.
+
+These settings are preparation only: the app does not yet connect to Supabase,
+and no tenant isolation or school website editor has been implemented. Database
+changes require a separate migration; the publishable key cannot apply it.
+
 ## Platform landing page
 
 `/platform` is a pre-launch concept for the SaaS marketing site. It is
